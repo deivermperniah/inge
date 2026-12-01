@@ -126,7 +126,7 @@ export default function Home() {
 
 	const subjects = allSubjects.filter((s) => !s.hidden);
 	const visibleSubjects = subjects.filter((s) => !hidden.has(s.id));
-	const totalTasks = visibleSubjects.reduce((acc, s) => acc + s.tasks.length, 0);
+	const totalTasks = subjects.reduce((acc, s) => acc + s.tasks.length, 0);
 	const allTasks = subjects.flatMap((s) => s.tasks);
 	const allDone = allTasks.filter((t) => done.has(t.id)).length;
 	const pct = allTasks.length > 0 ? Math.round((allDone / allTasks.length) * 100) : 0;
@@ -199,7 +199,7 @@ export default function Home() {
 							</span>
 							<span className="text-muted-foreground">
 								<strong className="font-medium tabular-nums text-foreground">
-									{visibleSubjects.length}
+									{subjects.length}
 								</strong>{' '}
 								asignaturas
 							</span>
