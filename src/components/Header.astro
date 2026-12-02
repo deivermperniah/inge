@@ -48,30 +48,24 @@ import logo from '../assets/logo.png';
 
 	if (gear && !reduced) {
 		let angle = 0;
-		let velocity = 0;
+		let velocity = 0.4;
 		let hovering = false;
 		let lastScroll = scrollY;
 		let lastTime = 0;
-		let frame = 0;
 
 		const tick = (time: number) => {
 			const dt = lastTime ? Math.min((time - lastTime) / 16.67, 3) : 1;
 			lastTime = time;
-			if (hovering) velocity += (4 - velocity) * 0.04 * dt;
-			velocity *= Math.pow(0.96, dt);
+			const target = hovering ? 4 : 0.4;
+			velocity += (target - velocity) * (1 - Math.pow(0.96, dt));
 			angle = (angle + velocity * dt) % 360;
 			gear.style.transform = `rotate(${angle}deg)`;
-			if (hovering || Math.abs(velocity) > 0.02) {
-				frame = requestAnimationFrame(tick);
-			} else {
-				frame = 0;
-				lastTime = 0;
-			}
+			requestAnimationFrame(tick);
 		};
+		requestAnimationFrame(tick);
 
 		const push = (amount: number) => {
 			velocity = Math.max(-30, Math.min(30, velocity + amount));
-			if (!frame) frame = requestAnimationFrame(tick);
 		};
 
 		addEventListener(
@@ -82,10 +76,7 @@ import logo from '../assets/logo.png';
 			},
 			{ passive: true },
 		);
-		gear.addEventListener('pointerenter', () => {
-			hovering = true;
-			push(0);
-		});
+		gear.addEventListener('pointerenter', () => (hovering = true));
 		gear.addEventListener('pointerleave', () => (hovering = false));
 		document.addEventListener('gear-spin', () => push(25));
 	}
