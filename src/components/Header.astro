@@ -18,7 +18,7 @@ import logo from '../assets/logo.png';
 			href="/"
 			class="flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 		>
-			<img src={logo.src} alt="" class="size-8" />
+			<img id="logo-gear" src={logo.src} alt="" class="size-8 will-change-transform" />
 			<span class="text-lg font-semibold tracking-tight">inge</span>
 		</a>
 
@@ -41,3 +41,52 @@ import logo from '../assets/logo.png';
 		<div id="hdr-prog" class="h-full bg-primary transition-[width] duration-500 ease-out" style="width: 0%"></div>
 	</div>
 </header>
+
+<script>
+	const gear = document.getElementById('logo-gear');
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (gear && !reduced) {
+		let angle = 0;
+		let velocity = 0;
+		let hovering = false;
+		let lastScroll = scrollY;
+		let lastTime = 0;
+		let frame = 0;
+
+		const tick = (time: number) => {
+			const dt = lastTime ? Math.min((time - lastTime) / 16.67, 3) : 1;
+			lastTime = time;
+			if (hovering) velocity += (4 - velocity) * 0.04 * dt;
+			velocity *= Math.pow(0.96, dt);
+			angle = (angle + velocity * dt) % 360;
+			gear.style.transform = `rotate(${angle}deg)`;
+			if (hovering || Math.abs(velocity) > 0.02) {
+				frame = requestAnimationFrame(tick);
+			} else {
+				frame = 0;
+				lastTime = 0;
+			}
+		};
+
+		const push = (amount: number) => {
+			velocity = Math.max(-30, Math.min(30, velocity + amount));
+			if (!frame) frame = requestAnimationFrame(tick);
+		};
+
+		addEventListener(
+			'scroll',
+			() => {
+				push((scrollY - lastScroll) * 0.08);
+				lastScroll = scrollY;
+			},
+			{ passive: true },
+		);
+		gear.addEventListener('pointerenter', () => {
+			hovering = true;
+			push(0);
+		});
+		gear.addEventListener('pointerleave', () => (hovering = false));
+		document.addEventListener('gear-spin', () => push(25));
+	}
+</script>
