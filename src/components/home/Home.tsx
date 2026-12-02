@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import confetti from 'canvas-confetti';
 import Modal from '@/components/Modal';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -33,6 +34,29 @@ function toggled(set: Set<string>, id: string, on: boolean) {
 	if (on) next.add(id);
 	else next.delete(id);
 	return next;
+}
+
+let confettiCanvas: HTMLCanvasElement | null = null;
+let fire: confetti.CreateTypes | null = null;
+let bursts = 0;
+
+async function celebrate() {
+	document.dispatchEvent(new Event('gear-spin'));
+	if (!confettiCanvas || !fire) {
+		confettiCanvas = document.createElement('canvas');
+		confettiCanvas.popover = 'manual';
+		confettiCanvas.className = 'pointer-events-none fixed inset-0 m-0 size-full border-0 bg-transparent p-0';
+		document.body.append(confettiCanvas);
+		fire = confetti.create(confettiCanvas, { resize: true, disableForReducedMotion: true });
+	}
+	if (!confettiCanvas.matches(':popover-open')) confettiCanvas.showPopover();
+	const shared = { particleCount: 80, spread: 70, startVelocity: 55 };
+	bursts++;
+	await Promise.all([
+		fire({ ...shared, angle: 60, origin: { x: 0, y: 0.8 } }),
+		fire({ ...shared, angle: 120, origin: { x: 1, y: 0.8 } }),
+	]);
+	if (--bursts === 0 && confettiCanvas.matches(':popover-open')) confettiCanvas.hidePopover();
 }
 
 function TrimDots({ tasks, done }: { tasks: Task[]; done: Set<string> }) {
@@ -141,6 +165,8 @@ export default function Home() {
 	async function toggleTask(taskId: string) {
 		if (!userId || busy.has(taskId)) return;
 		const nowDone = !done.has(taskId);
+		const subject = allSubjects.find((s) => s.tasks.some((t) => t.id === taskId));
+		if (nowDone && subject?.tasks.every((t) => t.id === taskId || done.has(t.id))) celebrate();
 		setDone((prev) => toggled(prev, taskId, nowDone));
 		setBusy((prev) => toggled(prev, taskId, true));
 		try {
