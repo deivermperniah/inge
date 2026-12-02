@@ -13,9 +13,9 @@ Seguimiento de tareas por asignatura y trimestre para el trayecto activo: cada e
 
 ## Stack
 
-- Astro 7 en modo servidor (`@astrojs/node`).
+- Astro 7 con salida estática.
 - React 19 para las islas interactivas y Tailwind CSS 4 con shadcn/ui.
-- Supabase (Postgres + RLS, auth) con `@supabase/ssr`.
+- Supabase (Postgres + RLS, auth) desde el cliente con `@supabase/supabase-js`.
 - Gestor de paquetes: pnpm (Node >= 22.12).
 
 ## Estructura
@@ -23,10 +23,10 @@ Seguimiento de tareas por asignatura y trimestre para el trayecto activo: cada e
 ```text
 src/
 ├── pages/              # Rutas: index, login, register, logout
-│   └── api/            # Endpoints POST (tasks, subjects)
 ├── layouts/            # AppLayout.astro
-├── components/
+├── components/         # Header, Icon, Modal, Switch, ThemeScript
 │   ├── ui/             # Componentes de shadcn
+│   ├── home/           # Isla principal: tareas, materias y horario
 │   ├── admin/          # Modales de administración
 │   └── header/         # Acciones del header (isla React)
 ├── lib/                # Cliente de Supabase, tema y utilidades

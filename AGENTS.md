@@ -11,36 +11,36 @@
 
 ## Stack
 
-- Astro 7 en modo servidor (`@astrojs/node`).
+- Astro 7 con salida estática (sin adapter ni SSR).
 - React 19 solo para las partes interactivas (islas).
 - Tailwind CSS 4 (tema en `src/styles/global.css`).
 - Componentes shadcn/ui sobre Base UI (config en `components.json`).
-- Supabase (Postgres + RLS, auth) con `@supabase/ssr`.
+- Supabase (Postgres + RLS, auth) desde el cliente con `@supabase/supabase-js`.
 - Iconos Hugeicons (`@hugeicons/core-free-icons`, `@hugeicons/react`).
 - Gestor de paquetes: pnpm (Node >= 22.12).
 
 ## Estructura
 
 - `src/pages/`: una página `.astro` por ruta (`index`, `login`, `register`, `logout`). Deben ser finas: layout + contenido o una isla.
-- `src/pages/api/`: endpoints `POST` que requieren sesión (`tasks/toggle`, `subjects/toggle`, `subjects/personal-toggle`).
 - `src/layouts/`: `AppLayout.astro`.
 - `src/components/ui/`: componentes de shadcn.
-- `src/components/admin/`, `src/components/header/`: islas y secciones por tema.
-- `src/components/`: componentes `.astro` compartidos (Header, Icon, Modal, Switch, modales de materias y horario).
-- `src/lib/`: cliente de Supabase, tema y utilidades.
+- `src/components/home/`: isla principal (`Home.tsx`) con sus modales de materias y horario (`SubjectsDialog`, `ScheduleDialog`) y `RowsSkeleton`.
+- `src/components/admin/`, `src/components/header/`: modales de administración y acciones del header (islas React).
+- `src/components/`: compartidos. `.astro`: `Header`, `Icon`, `ThemeScript`. React: `Modal.tsx`, `Switch.tsx`.
+- `src/lib/`: `supabase.ts` (cliente), `auth.ts` (sesión), `data.ts` (consultas de tareas, materias y perfil), `progress.ts`, `theme.ts` (claro/oscuro) y `utils.ts`.
+- `src/assets/`: logo.
 - `src/data/`: datos estáticos (`schedule.ts`).
 - `src/styles/global.css`: tokens del tema.
 - `supabase/`: `schema.sql` (tablas y RLS).
 
 ## Convenciones
 
-- Las consultas a Supabase van solo en `src/lib/` y en los endpoints de `src/pages/api/`, nunca directamente en los componentes.
-- Funciones nuevas (sobre todo las de administración) se abren en modales con `Modal.astro`, no en páginas aparte.
+- Las consultas a Supabase van solo en `src/lib/` (`auth.ts`, `data.ts`), nunca directamente en los componentes.
+- Funciones nuevas (sobre todo las de administración) se abren en modales con `Modal.tsx`, no en páginas aparte.
 - Colores con los tokens del tema (`bg-card`, `text-muted-foreground`, `bg-primary`, `bg-success`, …), no con colores fijos, para que funcionen en claro y oscuro.
 - Antes de escribir markup a mano, busca un componente existente en `src/components/ui/` o agrégalo con el CLI de shadcn.
 - Iconos: `Icon.astro` en archivos `.astro` y `HugeiconsIcon` en `.tsx`.
 - El estado interactivo se maneja cambiando atributos (`aria-checked`, `aria-pressed`, `data-*`) y Tailwind aplica los estilos con variantes (`aria-checked:`, `group-data-[hidden=true]:`).
-- Endpoints: todos reciben JSON por `POST` y requieren sesión.
 - Variables de entorno con prefijo `PUBLIC_` (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`).
 - Textos de la interfaz en español; código (nombres, variables) en inglés.
 
