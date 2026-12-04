@@ -4,13 +4,13 @@ import Modal from '@/components/Modal';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import AdminManagePanel from '@/components/admin/AdminManagePanel';
-import AdminSubjectsDialog from '@/components/admin/AdminSubjectsDialog';
+import AdminTrayectosPanel from '@/components/admin/AdminTrayectosPanel';
+import AdminUsersPanel from '@/components/admin/AdminUsersPanel';
 import {
 	fetchHome,
 	getProfile,
 	getUserId,
 	setPersonalHidden,
-	setSubjectHidden,
 	setTaskDone,
 	type Subject,
 	type Task,
@@ -20,13 +20,19 @@ import { dotClass, trimStatus } from '@/lib/progress';
 import ScheduleDialog from './ScheduleDialog';
 import SubjectsDialog from './SubjectsDialog';
 
-type DialogName = 'subjects' | 'schedule' | 'admin-subjects' | 'admin-manage';
+type DialogName =
+	| 'subjects'
+	| 'schedule'
+	| 'admin-manage'
+	| 'admin-trayectos'
+	| 'admin-users';
 
 const DIALOG_EVENTS: Record<string, DialogName> = {
 	'open-subjects-modal': 'subjects',
 	'open-schedule-modal': 'schedule',
-	'open-admin-subjects-modal': 'admin-subjects',
 	'open-admin-manage-modal': 'admin-manage',
+	'open-admin-trayectos-modal': 'admin-trayectos',
+	'open-admin-users-modal': 'admin-users',
 };
 
 function toggled(set: Set<string>, id: string, on: boolean) {
@@ -189,22 +195,11 @@ export default function Home() {
 		}
 	}
 
-	async function toggleGlobal(subjectId: string) {
-		const subject = allSubjects.find((s) => s.id === subjectId);
-		if (!subject) return false;
-		const apply = (value: boolean) =>
-			setAllSubjects((prev) => prev.map((s) => (s.id === subjectId ? { ...s, hidden: value } : s)));
-		apply(!subject.hidden);
-		try {
-			await setSubjectHidden(subjectId, !subject.hidden);
-			return true;
-		} catch {
-			apply(subject.hidden);
-			return false;
-		}
-	}
-
 	const closeDialog = () => setDialog(null);
+	const closeAdminDialog = () => {
+		closeDialog();
+		if (adminChanged) location.reload();
+	};
 
 	return (
 		<>
@@ -350,21 +345,9 @@ export default function Home() {
 			/>
 
 			{isAdmin && (
-				<AdminSubjectsDialog
-					open={dialog === 'admin-subjects'}
-					onClose={closeDialog}
-					subjects={allSubjects}
-					onToggle={toggleGlobal}
-				/>
-			)}
-
-			{isAdmin && (
 				<Modal
 					open={dialog === 'admin-manage'}
-					onClose={() => {
-						closeDialog();
-						if (adminChanged) location.reload();
-					}}
+					onClose={closeAdminDialog}
 					title="Asignaturas y tareas"
 					size="xl"
 					headerExtra={
@@ -373,7 +356,25 @@ export default function Home() {
 						</Badge>
 					}
 				>
-					<AdminManagePanel subjects={allSubjects} />
+					{trayecto ? (
+						<AdminManagePanel trayectoId={trayecto.id} subjects={allSubjects} />
+					) : (
+						<p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
+							No hay un trayecto activo.
+						</p>
+					)}
+				</Modal>
+			)}
+
+			{isAdmin && dialog === 'admin-trayectos' && (
+				<Modal open onClose={closeAdminDialog} title="Trayectos" size="xl">
+					<AdminTrayectosPanel />
+				</Modal>
+			)}
+
+			{isAdmin && dialog === 'admin-users' && (
+				<Modal open onClose={closeDialog} title="Usuarios y roles" size="lg">
+					<AdminUsersPanel currentUserId={userId} />
 				</Modal>
 			)}
 		</>
