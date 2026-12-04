@@ -1,6 +1,7 @@
 ---
 import HeaderActions from './header/HeaderActions';
 import { Skeleton } from './ui/skeleton';
+import Lights from './Lights.astro';
 import logo from '../assets/logo.png';
 ---
 
@@ -37,12 +38,21 @@ import logo from '../assets/logo.png';
 		</HeaderActions>
 	</div>
 
-	<div class="absolute inset-x-0 -bottom-px h-0.5" aria-hidden="true">
+	<div id="hdr-lights" class="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 overflow-x-clip" aria-hidden="true">
 		<div id="hdr-prog" class="h-full bg-primary transition-[width] duration-500 ease-out" style="width: 0%"></div>
+		<Lights />
 	</div>
 </header>
 
 <script>
+	const lights = document.getElementById('hdr-lights');
+	let burstTimer: ReturnType<typeof setTimeout> | undefined;
+	document.addEventListener('gear-spin', () => {
+		lights?.classList.add('burst');
+		clearTimeout(burstTimer);
+		burstTimer = setTimeout(() => lights?.classList.remove('burst'), 1500);
+	});
+
 	const gear = document.getElementById('logo-gear');
 	const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
