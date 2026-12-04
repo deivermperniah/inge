@@ -27,6 +27,7 @@ export interface Subject {
 }
 
 interface Props {
+	trayectoId: string;
 	subjects: Subject[];
 }
 
@@ -363,7 +364,7 @@ function SubjectCard({
 	);
 }
 
-export default function AdminManagePanel({ subjects: initial }: Props) {
+export default function AdminManagePanel({ trayectoId, subjects: initial }: Props) {
 	const [subjects, setSubjects] = useState<Subject[]>(initial);
 	const [newName, setNewName] = useState('');
 	const [error, setError] = useState<string | null>(null);
@@ -376,7 +377,7 @@ export default function AdminManagePanel({ subjects: initial }: Props) {
 		setBusy(true);
 		setError(null);
 		try {
-			const subject = await data.createSubject(name);
+			const subject = await data.createSubject(trayectoId, name);
 			setSubjects((prev) => [...prev, { id: subject.id, name: subject.name, tasks: [] }]);
 			setNewName('');
 			notifyChanged();
@@ -450,7 +451,7 @@ export default function AdminManagePanel({ subjects: initial }: Props) {
 
 			{subjects.length === 0 ? (
 				<p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
-					No hay asignaturas en el trayecto activo.
+					No hay asignaturas en este trayecto.
 				</p>
 			) : (
 				<ul className="flex flex-col gap-3">

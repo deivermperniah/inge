@@ -4,14 +4,12 @@ import {
 	BookOpen01Icon,
 	Calendar03Icon,
 	ComputerIcon,
-	Key01Icon,
 	LibrariesIcon,
 	Logout03Icon,
 	Moon02Icon,
 	Shield01Icon,
 	Sun03Icon,
 	UserGroupIcon,
-	ViewIcon,
 } from '@hugeicons/core-free-icons';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -35,11 +33,6 @@ const THEMES: { value: Theme; label: string; icon: IconSvgElement }[] = [
 	{ value: 'system', label: 'Sistema', icon: ComputerIcon },
 	{ value: 'light', label: 'Claro', icon: Sun03Icon },
 	{ value: 'dark', label: 'Oscuro', icon: Moon02Icon },
-];
-
-const ADMIN_SOON: { label: string; icon: IconSvgElement }[] = [
-	{ label: 'Usuarios', icon: UserGroupIcon },
-	{ label: 'Roles', icon: Key01Icon },
 ];
 
 function Icon({ icon }: { icon: IconSvgElement }) {
@@ -118,20 +111,17 @@ export default function HeaderActions() {
 									Asignaturas y tareas
 								</DropdownMenuItem>
 								<DropdownMenuItem
-									onClick={() => document.dispatchEvent(new Event('open-admin-subjects-modal'))}
+									onClick={() => document.dispatchEvent(new Event('open-admin-trayectos-modal'))}
 								>
-									<Icon icon={ViewIcon} />
-									Visibilidad de asignaturas
+									<Icon icon={Calendar03Icon} />
+									Trayectos
 								</DropdownMenuItem>
-								{ADMIN_SOON.map((item) => (
-									<DropdownMenuItem key={item.label} disabled>
-										<Icon icon={item.icon} />
-										{item.label}
-										<Badge variant="secondary" className="ml-auto">
-											Pronto
-										</Badge>
-									</DropdownMenuItem>
-								))}
+								<DropdownMenuItem
+									onClick={() => document.dispatchEvent(new Event('open-admin-users-modal'))}
+								>
+									<Icon icon={UserGroupIcon} />
+									Usuarios y roles
+								</DropdownMenuItem>
 							</DropdownMenuGroup>
 						</DropdownMenuContent>
 					</DropdownMenu>

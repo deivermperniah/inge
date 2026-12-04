@@ -7,6 +7,13 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
+alter table public.profiles add column if not exists email text;
+
+update public.profiles p
+set email = u.email
+from auth.users u
+where u.id = p.id and p.email is null;
+
 -- Crear perfil automáticamente al registrarse
 create or replace function public.handle_new_user()
 returns trigger
@@ -14,7 +21,7 @@ language plpgsql
 security definer set search_path = public
 as $$
 begin
-  insert into public.profiles (id) values (new.id);
+  insert into public.profiles (id, email) values (new.id, new.email);
   return new;
 end;
 $$;
@@ -44,6 +51,9 @@ create table if not exists public.trayectos (
   active boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+-- Solo un trayecto activo a la vez
+create unique index if not exists trayectos_one_active on public.trayectos (active) where active;
 
 -- Materias (globales, cuelgan del trayecto)
 create table if not exists public.subjects (
@@ -94,6 +104,17 @@ drop policy if exists "users read own profile" on public.profiles;
 create policy "users read own profile"
   on public.profiles for select
   using (auth.uid() = id);
+
+drop policy if exists "admin read profiles" on public.profiles;
+create policy "admin read profiles"
+  on public.profiles for select
+  using (public.is_admin());
+
+drop policy if exists "admin update profiles" on public.profiles;
+create policy "admin update profiles"
+  on public.profiles for update
+  using (public.is_admin())
+  with check (public.is_admin());
 
 -- Trayectos: lectura para autenticados, escritura solo admin
 drop policy if exists "authenticated read trayectos" on public.trayectos;

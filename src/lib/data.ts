@@ -25,6 +25,16 @@ export interface Profile {
 	isAdmin: boolean;
 }
 
+export interface AdminTrayecto extends Trayecto {
+	active: boolean;
+}
+
+export interface UserProfile {
+	id: string;
+	email: string | null;
+	role: 'user' | 'admin';
+}
+
 function check<T>({ data, error }: { data: T; error: { message: string } | null }) {
 	if (error) throw new Error(error.message);
 	return data;
@@ -119,18 +129,11 @@ export async function setPersonalHidden(userId: string, subjectId: string, hidde
 	}
 }
 
-export async function setSubjectHidden(subjectId: string, hidden: boolean) {
-	check(await supabase.from('subjects').update({ hidden }).eq('id', subjectId));
-}
-
-export async function createSubject(name: string) {
-	const trayecto = check(
-		await supabase.from('trayectos').select('id').eq('active', true).single(),
-	);
+export async function createSubject(trayectoId: string, name: string) {
 	return check(
 		await supabase
 			.from('subjects')
-			.insert({ trayecto_id: trayecto.id, name })
+			.insert({ trayecto_id: trayectoId, name })
 			.select('id, name')
 			.single(),
 	) as { id: string; name: string };
@@ -160,4 +163,50 @@ export async function updateTask(id: string, text: string, trimestre: number) {
 
 export async function deleteTask(id: string) {
 	check(await supabase.from('tasks').delete().eq('id', id));
+}
+
+export async function fetchTrayectos() {
+	return check(
+		await supabase.from('trayectos').select('id, year, name, active').order('year', { ascending: false }),
+	) as AdminTrayecto[];
+}
+
+export async function fetchTrayectoSubjects(trayectoId: string) {
+	return check(
+		await supabase
+			.from('subjects')
+			.select('id, name, hidden, tasks(id, text, trimestre)')
+			.eq('trayecto_id', trayectoId)
+			.order('name')
+			.order('sort_order', { referencedTable: 'tasks' }),
+	) as Subject[];
+}
+
+export async function createTrayecto(year: number, name: string) {
+	return check(
+		await supabase.from('trayectos').insert({ year, name }).select('id, year, name, active').single(),
+	) as AdminTrayecto;
+}
+
+export async function updateTrayecto(id: string, year: number, name: string) {
+	check(await supabase.from('trayectos').update({ year, name }).eq('id', id));
+}
+
+export async function deleteTrayecto(id: string) {
+	check(await supabase.from('trayectos').delete().eq('id', id));
+}
+
+export async function setActiveTrayecto(id: string) {
+	check(await supabase.from('trayectos').update({ active: false }).eq('active', true));
+	check(await supabase.from('trayectos').update({ active: true }).eq('id', id));
+}
+
+export async function fetchUsers() {
+	return check(
+		await supabase.from('profiles').select('id, email, role').order('email'),
+	) as UserProfile[];
+}
+
+export async function setUserRole(id: string, role: 'user' | 'admin') {
+	check(await supabase.from('profiles').update({ role }).eq('id', id));
 }
