@@ -2,6 +2,7 @@
 // Layout base de todas las páginas: <head> común, tema y estilos globales.
 import '../styles/global.css';
 import ThemeScript from '../components/ThemeScript.astro';
+import Snow from '../components/Snow.astro';
 import { cn } from '../lib/utils';
 import logo from '../assets/logo.png';
 
@@ -23,5 +24,6 @@ const { title, bodyClass } = Astro.props;
 	</head>
 	<body class={cn('min-h-screen bg-background text-foreground antialiased', bodyClass)}>
 		<slot />
+		<Snow />
 	</body>
 </html>

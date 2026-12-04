@@ -1,0 +1,119 @@
+---
+const flakes = Array.from({ length: 30 }, (_, i) => ({
+	left: (i * 37) % 100,
+	size: 0.6 + ((i * 7) % 10) / 10,
+	duration: 8 + ((i * 13) % 10),
+	delay: -((i * 11) % 18),
+	drift: ((i * 17) % 40) - 20,
+}));
+
+const decorations = [
+	{ emoji: '🎄', left: 6, ground: 67.6, size: 'text-4xl sm:text-5xl' },
+	{ emoji: '🎁', left: 16, ground: 33.4, size: 'text-xl sm:text-2xl' },
+	{ emoji: '⛄', left: 27, ground: 78, size: 'text-4xl sm:text-5xl' },
+	{ emoji: '🦌', left: 70.5, ground: 74, size: 'text-3xl sm:text-4xl' },
+	{ emoji: '🎁', left: 81, ground: 39.4, size: 'text-2xl sm:text-3xl' },
+	{ emoji: '🎄', left: 92, ground: 70.6, size: 'text-3xl sm:text-4xl' },
+];
+
+const houses = [
+	{ left: 37.5, ground: 42.2, flip: false },
+	{ left: 59, ground: 38.4, flip: true },
+];
+
+const lights = ['#ef4444', '#facc15', '#22c55e', '#3b82f6'];
+---
+
+<div aria-hidden="true" class="snow pointer-events-none fixed inset-0 z-40 overflow-hidden">
+	{
+		flakes.map((f) => (
+			<span
+				class="flake absolute top-0 text-primary/40 select-none dark:text-foreground/50"
+				style={`left:${f.left}%;font-size:${f.size}rem;animation-duration:${f.duration}s;animation-delay:${f.delay}s;--drift:${f.drift}px`}
+			>
+				❄
+			</span>
+		))
+	}
+	<svg
+		class="absolute inset-x-0 bottom-0 h-12 w-full fill-card drop-shadow-[0_-1px_3px_color-mix(in_oklch,var(--color-primary)_30%,transparent)] sm:h-16 dark:fill-foreground/90"
+		viewBox="0 0 1440 80"
+		preserveAspectRatio="none"
+	>
+		<path
+			d="M0 50 C40 22 110 18 160 40 C200 56 240 58 280 44 C330 20 400 6 460 30 C500 46 540 52 590 40 C650 24 700 14 760 34 C800 48 850 56 900 42 C960 22 1030 10 1090 34 C1130 50 1170 54 1220 40 C1280 22 1350 16 1400 36 C1420 44 1430 46 1440 46 L1440 80 L0 80 Z"
+		/>
+	</svg>
+	<div class="absolute inset-x-0 bottom-0 h-12 sm:h-16">
+		{
+			decorations.map((d) => (
+				<span
+					class={`absolute block -translate-x-1/2 translate-y-[0.12em] leading-none select-none ${d.size}`}
+					style={`left:${d.left}%;bottom:${d.ground}%`}
+				>
+					{d.emoji}
+				</span>
+			))
+		}
+		{
+			houses.map((h) => (
+				<svg
+					class={`absolute w-14 -translate-x-1/2 translate-y-[6%] sm:w-20 ${h.flip ? '-scale-x-100' : ''}`}
+					style={`left:${h.left}%;bottom:${h.ground}%`}
+					viewBox="0 0 64 56"
+				>
+					<rect x="42" y="7" width="7" height="16" fill="#7c2d12" />
+					<rect x="40.5" y="5" width="10" height="4" rx="2" class="fill-card dark:fill-foreground/90" />
+					<rect x="9" y="26" width="46" height="28" fill="#9a3412" />
+					<rect x="9" y="26" width="46" height="28" fill="url(#planks)" opacity=".25" />
+					<polygon points="3,29 32,6 61,29" fill="#451a03" />
+					<path
+						d="M1 29 L32 3 L63 29 Q61 33 58 30 Q55 34 52 30 L32 12 L12 30 Q9 34 6 30 Q3 33 1 29 Z"
+						class="fill-card dark:fill-foreground/90"
+					/>
+					<path d="M10 30.5 Q16 33 22 30.5 T34 30.5 T46 30.5 T54 30.5" fill="none" stroke="#1c1917" stroke-width=".5" />
+					{[13, 19, 25, 31, 37, 43, 49].map((x, i) => (
+						<circle cx={x} cy="32" r="1.3" fill={lights[i % 4]} />
+					))}
+					<g fill="#fde68a" stroke="#7c2d12" stroke-width="1.2" style="filter: drop-shadow(0 0 2px #fbbf24)">
+						<rect x="14" y="34" width="9" height="9" />
+						<rect x="41" y="34" width="9" height="9" />
+					</g>
+					<g stroke="#7c2d12" stroke-width="1">
+						<path d="M18.5 34v9M14 38.5h9M45.5 34v9M41 38.5h9" />
+					</g>
+					<path d="M27 54V43a5 5 0 0 1 10 0v11Z" fill="#3f1d0b" />
+					<circle cx="32" cy="45" r="2.6" fill="none" stroke="#15803d" stroke-width="1.6" />
+					<circle cx="32" cy="47.4" r=".9" fill="#dc2626" />
+					<ellipse cx="32" cy="55" rx="31" ry="3" class="fill-card dark:fill-foreground/90" />
+					<defs>
+						<pattern id="planks" width="64" height="4" patternUnits="userSpaceOnUse">
+							<rect width="64" height="1" fill="#000" />
+						</pattern>
+					</defs>
+				</svg>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.flake {
+		animation: snow-fall linear infinite;
+	}
+
+	@keyframes snow-fall {
+		from {
+			transform: translate(0, -10vh) rotate(0deg);
+		}
+		to {
+			transform: translate(var(--drift), 110vh) rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.snow {
+			display: none;
+		}
+	}
+</style>
