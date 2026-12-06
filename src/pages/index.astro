@@ -5,6 +5,11 @@ import Home from '../components/home/Home';
 ---
 
 <AppLayout title="Inicio">
+	<script is:inline>
+		if (!Object.keys(localStorage).some((key) => /^sb-.+-auth-token$/.test(key))) {
+			location.replace('/login');
+		}
+	</script>
 	<Header />
 	<Home client:load />
 </AppLayout>
