@@ -139,12 +139,25 @@
 @layer base {
     * {
         @apply border-border outline-ring/50;
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklch, var(--muted-foreground) 40%, transparent) transparent;
     }
     body {
         @apply bg-background text-foreground antialiased;
     }
     html {
         @apply font-sans;
+    }
+    html:has(dialog[open]) {
+        overflow: hidden;
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled),
+    [role="menuitem"],
+    [role="menuitemradio"],
+    [role="switch"]:not(:disabled),
+    select:not(:disabled) {
+        cursor: pointer;
     }
 
     /* Modales nativos: entrada/salida con fade + escala */
