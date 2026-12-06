@@ -4,7 +4,6 @@ import {
 	BookOpen01Icon,
 	Calendar03Icon,
 	ComputerIcon,
-	LibrariesIcon,
 	Logout03Icon,
 	Moon02Icon,
 	Shield01Icon,
@@ -104,12 +103,6 @@ export default function HeaderActions() {
 						<DropdownMenuContent align="end" className="w-64">
 							<DropdownMenuGroup>
 								<DropdownMenuLabel>Administración</DropdownMenuLabel>
-								<DropdownMenuItem
-									onClick={() => document.dispatchEvent(new Event('open-admin-manage-modal'))}
-								>
-									<Icon icon={LibrariesIcon} />
-									Asignaturas y tareas
-								</DropdownMenuItem>
 								<DropdownMenuItem
 									onClick={() => document.dispatchEvent(new Event('open-admin-trayectos-modal'))}
 								>

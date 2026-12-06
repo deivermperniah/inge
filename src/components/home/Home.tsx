@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import Modal from '@/components/Modal';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import AdminManagePanel from '@/components/admin/AdminManagePanel';
 import AdminTrayectosPanel from '@/components/admin/AdminTrayectosPanel';
 import AdminUsersPanel from '@/components/admin/AdminUsersPanel';
 import {
@@ -23,14 +21,12 @@ import SubjectsDialog from './SubjectsDialog';
 type DialogName =
 	| 'subjects'
 	| 'schedule'
-	| 'admin-manage'
 	| 'admin-trayectos'
 	| 'admin-users';
 
 const DIALOG_EVENTS: Record<string, DialogName> = {
 	'open-subjects-modal': 'subjects',
 	'open-schedule-modal': 'schedule',
-	'open-admin-manage-modal': 'admin-manage',
 	'open-admin-trayectos-modal': 'admin-trayectos',
 	'open-admin-users-modal': 'admin-users',
 };
@@ -161,7 +157,6 @@ export default function Home() {
 	const allDone = allTasks.filter((t) => done.has(t.id)).length;
 	const pct = allTasks.length > 0 ? Math.round((allDone / allTasks.length) * 100) : 0;
 	const current = visibleSubjects.find((s) => s.id === openSubject);
-	const adminTaskCount = allSubjects.reduce((acc, s) => acc + s.tasks.length, 0);
 
 	useEffect(() => {
 		const bar = document.getElementById('hdr-prog');
@@ -343,28 +338,6 @@ export default function Home() {
 				subjects={subjects}
 				done={done}
 			/>
-
-			{isAdmin && (
-				<Modal
-					open={dialog === 'admin-manage'}
-					onClose={closeAdminDialog}
-					title="Asignaturas y tareas"
-					size="xl"
-					headerExtra={
-						<Badge variant="secondary" className="tabular-nums">
-							{adminTaskCount} tareas
-						</Badge>
-					}
-				>
-					{trayecto ? (
-						<AdminManagePanel trayectoId={trayecto.id} subjects={allSubjects} />
-					) : (
-						<p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
-							No hay un trayecto activo.
-						</p>
-					)}
-				</Modal>
-			)}
 
 			{isAdmin && dialog === 'admin-trayectos' && (
 				<Modal open onClose={closeAdminDialog} title="Trayectos" size="xl">
