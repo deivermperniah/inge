@@ -7,7 +7,7 @@ import { cn } from '../lib/utils';
 import logo from '../assets/logo.png';
 
 interface Props {
-	title: string;
+	title?: string;
 	bodyClass?: string;
 }
 
@@ -20,7 +20,7 @@ const { title, bodyClass } = Astro.props;
 		<link rel="icon" type="image/png" href={logo.src} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<ThemeScript />
-		<title>{title} · inge</title>
+		<title>{title ? `${title} · inge` : 'inge'}</title>
 	</head>
 	<body class={cn('min-h-screen bg-background text-foreground antialiased', bodyClass)}>
 		<slot />
