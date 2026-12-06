@@ -23,15 +23,17 @@ export default function ScheduleDialog({ open, onClose, subjects, done }: Props)
 				<table className="w-full table-fixed border-collapse text-sm">
 					<thead>
 						<tr className="border-b border-border">
-							<th className="w-[40%] border-r border-border px-3 py-2 text-left text-xs font-medium text-muted-foreground">
+							<th className="w-1/2 border-r border-border px-2 py-2 text-left sm:w-[40%] sm:px-3 text-xs font-medium text-muted-foreground">
 								Unidad curricular
 							</th>
 							{[1, 2, 3].map((t) => (
 								<th
 									key={t}
-									className="border-r border-border px-3 py-2 text-center text-xs font-medium text-muted-foreground last:border-r-0"
+									className="border-r border-border px-1 py-2 text-center text-xs font-medium text-muted-foreground last:border-r-0 sm:px-3"
 								>
-									Trimestre {t}
+									<span className="hidden sm:inline">Trimestre </span>
+									<span className="sm:hidden">T</span>
+									{t}
 								</th>
 							))}
 						</tr>
@@ -39,7 +41,7 @@ export default function ScheduleDialog({ open, onClose, subjects, done }: Props)
 					<tbody>
 						{subjects.map((subject) => (
 							<tr key={subject.id} className="border-b border-border last:border-b-0">
-								<td className="border-r border-border px-3 py-2 text-sm font-medium">
+								<td className="border-r border-border px-2 py-2 text-sm font-medium sm:px-3">
 									{subject.name}
 								</td>
 								{teachers(subject.name).map((text, idx) => {
