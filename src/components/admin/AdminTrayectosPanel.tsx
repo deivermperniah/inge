@@ -14,6 +14,8 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import RowsSkeleton from '@/components/home/RowsSkeleton';
 import AdminManagePanel from './AdminManagePanel';
 import * as data from '@/lib/data';
 
@@ -27,6 +29,30 @@ function Spinner({ size = 16 }: { size?: number }) {
 
 function notifyChanged() {
 	document.dispatchEvent(new Event('admin-manage-changed'));
+}
+
+function SubjectsSkeleton() {
+	return (
+		<ul className="flex flex-col gap-3">
+			{[1, 2, 3].map((card) => (
+				<li key={card} className="overflow-hidden rounded-lg border bg-card">
+					<div className="flex items-center gap-2 border-b px-3 py-2.5">
+						<Skeleton className="size-4 rounded-md" />
+						<Skeleton className="h-4 w-1/3 rounded-md" />
+					</div>
+					<div className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+						{[1, 2, 3].map((col) => (
+							<div key={col} className="flex flex-col gap-2 px-2.5 py-2">
+								<Skeleton className="h-3 w-20 rounded-md" />
+								<Skeleton className="h-4 w-full rounded-md" />
+								<Skeleton className="h-4 w-2/3 rounded-md" />
+							</div>
+						))}
+					</div>
+				</li>
+			))}
+		</ul>
+	);
 }
 
 const errorText = (err: unknown) => (err instanceof Error ? err.message : 'Error');
@@ -172,11 +198,7 @@ export default function AdminTrayectosPanel() {
 				</div>
 				{error && <p className="text-sm text-destructive">{error}</p>}
 				{subjects === null ? (
-					!error && (
-						<p className="flex justify-center py-10 text-muted-foreground">
-							<Spinner />
-						</p>
-					)
+					!error && <SubjectsSkeleton />
 				) : (
 					<AdminManagePanel trayectoId={selected.id} subjects={subjects} />
 				)}
@@ -202,11 +224,7 @@ export default function AdminTrayectosPanel() {
 			{error && <p className="text-sm text-destructive">{error}</p>}
 
 			{trayectos === null ? (
-				!error && (
-					<p className="flex justify-center py-10 text-muted-foreground">
-						<Spinner />
-					</p>
-				)
+				!error && <RowsSkeleton rows={4} />
 			) : trayectos.length === 0 ? (
 				<p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
 					No hay trayectos.
