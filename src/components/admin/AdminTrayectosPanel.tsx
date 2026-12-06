@@ -232,7 +232,7 @@ export default function AdminTrayectosPanel() {
 			) : (
 				<ul className="divide-y overflow-hidden rounded-lg border bg-card">
 					{trayectos.map((trayecto) => (
-						<li key={trayecto.id} className="flex items-center gap-2 px-3 py-2.5">
+						<li key={trayecto.id} className="flex items-center gap-2 px-3 py-2.5 transition-colors hover:bg-muted">
 							{editing === trayecto.id ? (
 								<form onSubmit={saveEdit} className="flex flex-1 items-center gap-2">
 									<TrayectoFields
@@ -268,7 +268,7 @@ export default function AdminTrayectosPanel() {
 									<button
 										type="button"
 										onClick={() => open(trayecto)}
-										className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left text-sm outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+										className="-my-2.5 -ml-3 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-md py-2.5 pl-3 text-left text-sm outline-none transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
 									>
 										<span className="text-muted-foreground">
 											<Icon icon={Calendar03Icon} size={15} />
