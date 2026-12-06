@@ -29,12 +29,6 @@ export interface AdminTrayecto extends Trayecto {
 	active: boolean;
 }
 
-export interface UserProfile {
-	id: string;
-	email: string | null;
-	role: 'user' | 'admin';
-}
-
 function check<T>({ data, error }: { data: T; error: { message: string } | null }) {
 	if (error) throw new Error(error.message);
 	return data;
@@ -199,14 +193,4 @@ export async function deleteTrayecto(id: string) {
 export async function setActiveTrayecto(id: string) {
 	check(await supabase.from('trayectos').update({ active: false }).eq('active', true));
 	check(await supabase.from('trayectos').update({ active: true }).eq('id', id));
-}
-
-export async function fetchUsers() {
-	return check(
-		await supabase.from('profiles').select('id, email, role').order('email'),
-	) as UserProfile[];
-}
-
-export async function setUserRole(id: string, role: 'user' | 'admin') {
-	check(await supabase.from('profiles').update({ role }).eq('id', id));
 }

@@ -3,7 +3,6 @@ import confetti from 'canvas-confetti';
 import Modal from '@/components/Modal';
 import { Skeleton } from '@/components/ui/skeleton';
 import AdminTrayectosPanel from '@/components/admin/AdminTrayectosPanel';
-import AdminUsersPanel from '@/components/admin/AdminUsersPanel';
 import {
 	fetchHome,
 	getProfile,
@@ -21,14 +20,12 @@ import SubjectsDialog from './SubjectsDialog';
 type DialogName =
 	| 'subjects'
 	| 'schedule'
-	| 'admin-trayectos'
-	| 'admin-users';
+	| 'admin-trayectos';
 
 const DIALOG_EVENTS: Record<string, DialogName> = {
 	'open-subjects-modal': 'subjects',
 	'open-schedule-modal': 'schedule',
 	'open-admin-trayectos-modal': 'admin-trayectos',
-	'open-admin-users-modal': 'admin-users',
 };
 
 function toggled(set: Set<string>, id: string, on: boolean) {
@@ -342,12 +339,6 @@ export default function Home() {
 			{isAdmin && dialog === 'admin-trayectos' && (
 				<Modal open onClose={closeAdminDialog} title="Trayectos" size="xl">
 					<AdminTrayectosPanel />
-				</Modal>
-			)}
-
-			{isAdmin && dialog === 'admin-users' && (
-				<Modal open onClose={closeDialog} title="Usuarios y roles" size="lg">
-					<AdminUsersPanel currentUserId={userId} />
 				</Modal>
 			)}
 		</>

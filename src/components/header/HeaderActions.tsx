@@ -6,9 +6,8 @@ import {
 	ComputerIcon,
 	Logout03Icon,
 	Moon02Icon,
-	Shield01Icon,
+	Mortarboard01Icon,
 	Sun03Icon,
-	UserGroupIcon,
 } from '@hugeicons/core-free-icons';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +16,6 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuGroup,
-	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuRadioGroup,
 	DropdownMenuRadioItem,
@@ -94,30 +92,11 @@ export default function HeaderActions() {
 		<TooltipProvider delay={300}>
 			<div className="flex items-center gap-1">
 				{isAdmin && (
-					<DropdownMenu>
-						<IconAction
-							label="Administración"
-							icon={Shield01Icon}
-							trigger={(button) => <DropdownMenuTrigger render={button} />}
-						/>
-						<DropdownMenuContent align="end" className="w-64">
-							<DropdownMenuGroup>
-								<DropdownMenuLabel>Administración</DropdownMenuLabel>
-								<DropdownMenuItem
-									onClick={() => document.dispatchEvent(new Event('open-admin-trayectos-modal'))}
-								>
-									<Icon icon={Calendar03Icon} />
-									Trayectos
-								</DropdownMenuItem>
-								<DropdownMenuItem
-									onClick={() => document.dispatchEvent(new Event('open-admin-users-modal'))}
-								>
-									<Icon icon={UserGroupIcon} />
-									Usuarios y roles
-								</DropdownMenuItem>
-							</DropdownMenuGroup>
-						</DropdownMenuContent>
-					</DropdownMenu>
+					<IconAction
+						label="Trayectos"
+						icon={Mortarboard01Icon}
+						onClick={() => document.dispatchEvent(new Event('open-admin-trayectos-modal'))}
+					/>
 				)}
 
 				<IconAction
