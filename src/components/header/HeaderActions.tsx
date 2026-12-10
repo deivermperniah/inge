@@ -3,8 +3,8 @@ import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import {
 	ArrowRight01Icon,
 	BookOpen01Icon,
-	Calendar03Icon,
 	Cancel01Icon,
+	ChartColumnIncreasingIcon,
 	ComputerIcon,
 	Logout03Icon,
 	Menu01Icon,
@@ -29,7 +29,7 @@ const THEMES: { value: Theme; label: string; icon: IconSvgElement }[] = [
 ];
 
 const NAV: { label: string; icon: IconSvgElement; event: string }[] = [
-	{ label: 'Horario', icon: Calendar03Icon, event: 'open-schedule-modal' },
+	{ label: 'Progreso', icon: ChartColumnIncreasingIcon, event: 'open-schedule-modal' },
 	{ label: 'Asignaturas', icon: BookOpen01Icon, event: 'open-subjects-modal' },
 ];
 
