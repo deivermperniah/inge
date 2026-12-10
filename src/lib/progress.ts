@@ -13,16 +13,23 @@ export function trimStatus(
 	return 'progress';
 }
 
-export const dotClass: Record<TrimStatus, string> = {
-	none: 'bg-muted',
-	pending: 'bg-danger',
-	progress: 'bg-warning',
-	complete: 'bg-success',
+export const STATUS_LABEL: Record<TrimStatus, string> = {
+	none: 'Sin tareas',
+	pending: 'Pendiente',
+	progress: 'En progreso',
+	complete: 'Completo',
 };
 
 export const cellClass: Record<TrimStatus, string> = {
-	none: '',
-	pending: 'bg-danger/15',
-	progress: 'bg-warning/15',
-	complete: 'bg-success/15',
+	none: 'border-[1.5px] border-dashed border-border',
+	pending: 'bg-danger/15 text-danger-ink',
+	progress: 'bg-primary/15 text-accent-foreground',
+	complete: 'bg-success/15 text-success-ink',
+};
+
+export const legendClass: Record<TrimStatus, string> = {
+	none: 'border-dashed border-muted-foreground',
+	pending: 'border-danger bg-danger/15',
+	progress: 'border-primary bg-primary/15',
+	complete: 'border-success bg-success/15',
 };
