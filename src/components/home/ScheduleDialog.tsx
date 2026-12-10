@@ -1,7 +1,7 @@
 import Modal from '@/components/Modal';
 import { cellClass, legendClass, STATUS_LABEL, trimStatus, type TrimStatus } from '@/lib/progress';
 import type { Subject, Trayecto } from '@/lib/data';
-import { cn } from '@/lib/utils';
+import { cn, trayectoTitle } from '@/lib/utils';
 
 interface Props {
 	open: boolean;
@@ -16,7 +16,7 @@ const gridClass = 'grid grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] gap-
 
 export default function ScheduleDialog({ open, onClose, trayecto, subjects, done }: Props) {
 	return (
-		<Modal open={open} onClose={onClose} title={trayecto ? `${trayecto.name} ${trayecto.year}` : undefined} size="xl">
+		<Modal open={open} onClose={onClose} title={trayecto ? `${trayectoTitle(trayecto.name)} ${trayecto.year}` : undefined} size="xl">
 			<div className="flex flex-col gap-2">
 				<div className="flex flex-wrap gap-x-[18px] gap-y-2 px-1 pb-2.5 text-[13px] text-muted-foreground">
 					{LEGEND.map((status) => (

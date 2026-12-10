@@ -16,7 +16,7 @@ import {
 	type Trayecto,
 } from '@/lib/data';
 import { STATUS_LABEL, trimStatus } from '@/lib/progress';
-import { cn } from '@/lib/utils';
+import { cn, trayectoTitle } from '@/lib/utils';
 import ScheduleDialog from './ScheduleDialog';
 import SubjectsDialog from './SubjectsDialog';
 import TasksPanel, { initialTab } from './TasksPanel';
@@ -69,10 +69,6 @@ const FILTERS = [
 	{ value: 3, label: 'Trimestre 3', short: 'T3' },
 ];
 const RING = 2 * Math.PI * 37;
-
-function trayectoTitle(name: string) {
-	return name.toLowerCase().startsWith('trayecto') ? name : `Trayecto ${name}`;
-}
 
 function stat(tasks: Task[], done: Set<string>) {
 	const d = tasks.filter((t) => done.has(t.id)).length;
