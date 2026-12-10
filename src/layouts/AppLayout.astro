@@ -2,9 +2,8 @@
 // Layout base de todas las páginas: <head> común, tema y estilos globales.
 import '../styles/global.css';
 import ThemeScript from '../components/ThemeScript.astro';
-import Snow from '../components/Snow.astro';
 import { cn } from '../lib/utils';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.svg';
 
 interface Props {
 	title?: string;
@@ -17,13 +16,12 @@ const { title, bodyClass } = Astro.props;
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/png" href={logo.src} />
+		<link rel="icon" type="image/svg+xml" href={logo.src} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<ThemeScript />
 		<title>{title ? `${title} · inge` : 'inge'}</title>
 	</head>
 	<body class={cn('min-h-screen bg-background text-foreground antialiased', bodyClass)}>
 		<slot />
-		<Snow />
 	</body>
 </html>
