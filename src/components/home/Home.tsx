@@ -68,7 +68,11 @@ const FILTERS = [
 	{ value: 2, label: 'Trimestre 2', short: 'T2' },
 	{ value: 3, label: 'Trimestre 3', short: 'T3' },
 ];
-const RING = 2 * Math.PI * 56;
+const RING = 2 * Math.PI * 37;
+
+function trayectoTitle(name: string) {
+	return name.toLowerCase().startsWith('trayecto') ? name : `Trayecto ${name}`;
+}
 
 function stat(tasks: Task[], done: Set<string>) {
 	const d = tasks.filter((t) => done.has(t.id)).length;
@@ -85,10 +89,10 @@ function TrimBars({ tasks, done }: { tasks: Task[]; done: Set<string> }) {
 			{TRIMS.map((t) => {
 				const s = stat(ofTrim(tasks, t), done);
 				return (
-					<div key={t} className="flex flex-col gap-1.5">
+					<div key={t} className="flex flex-col gap-1">
 						<div
 							className={cn(
-								'h-2 overflow-hidden rounded-full',
+								'h-[7px] overflow-hidden rounded-full',
 								s.t ? 'bg-muted' : 'border-[1.5px] border-dashed border-muted-foreground/45',
 							)}
 						>
@@ -100,7 +104,7 @@ function TrimBars({ tasks, done }: { tasks: Task[]; done: Set<string> }) {
 								style={{ width: `${s.pct}%` }}
 							/>
 						</div>
-						<span className="font-mono text-[11px] text-muted-foreground">T{t}</span>
+						<span className="font-mono text-[11px]/[14px] text-muted-foreground">T{t}</span>
 					</div>
 				);
 			})}
@@ -108,36 +112,36 @@ function TrimBars({ tasks, done }: { tasks: Task[]; done: Set<string> }) {
 	);
 }
 
-const cardGrid = 'grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-3.5';
-const summaryGrid = 'grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-5';
+const cardGrid = 'grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-3.5';
 const heroClass =
-	'flex items-center gap-7 rounded-3xl border bg-card p-7 max-[641px]:gap-[18px] max-[641px]:rounded-[20px] max-[641px]:p-[18px]';
+	'flex flex-wrap items-center gap-x-[22px] gap-y-3.5 rounded-[22px] border bg-card py-4 pr-4 pl-5 max-[641px]:gap-3.5 max-[641px]:p-3.5';
 const subjectCardClass =
-	'flex flex-col gap-4 rounded-[22px] border bg-card px-[22px] py-5 max-[641px]:gap-3.5 max-[641px]:px-[18px] max-[641px]:py-4';
+	'flex flex-col gap-3.5 rounded-[20px] border bg-card px-5 py-4 max-[641px]:gap-2.5 max-[641px]:px-3.5 max-[641px]:py-3';
 
 function HomeSkeleton() {
 	return (
-		<div aria-busy="true" aria-label="Cargando" className="flex flex-col gap-7 max-[641px]:gap-[18px]">
-			<div className={summaryGrid}>
-				<div className={heroClass}>
-					<Skeleton className="size-[132px] shrink-0 rounded-full max-[641px]:size-[88px]" />
-					<div className="flex flex-1 flex-col gap-3.5">
-						<Skeleton className="h-8 w-3/4 rounded-[10px]" />
-						<Skeleton className="h-4 w-[55%] rounded-[10px]" />
-					</div>
+		<div aria-busy="true" aria-label="Cargando" className="flex flex-col gap-4 max-[641px]:gap-3.5">
+			<div className={heroClass}>
+				<Skeleton className="size-[88px] shrink-0 rounded-full max-[641px]:size-[68px]" />
+				<div className="flex flex-[1_1_200px] flex-col gap-2.5">
+					<Skeleton className="h-[26px] w-3/5 rounded-[10px]" />
+					<Skeleton className="h-4 w-[45%] rounded-[10px]" />
 				</div>
-				<Skeleton className="min-h-[156px] rounded-3xl" />
+				<Skeleton className="ml-auto h-[87px] w-[min(560px,100%)] rounded-2xl max-[641px]:h-[83px]" />
 			</div>
 			<div className={cardGrid}>
-				{Array.from({ length: 6 }, (_, i) => (
-					<div key={i} className={cn(subjectCardClass, 'gap-[18px]')}>
-						<div className="flex justify-between gap-4">
-							<Skeleton className="h-5 w-3/5 rounded-[10px]" />
-							<Skeleton className="h-5 w-9 rounded-[10px]" />
+				{Array.from({ length: 8 }, (_, i) => (
+					<div key={i} className={subjectCardClass}>
+						<div className="flex justify-between gap-3">
+							<div className="flex min-h-11 flex-1 flex-col gap-2 max-[641px]:min-h-0">
+								<Skeleton className="h-[18px] w-[65%] rounded-[10px]" />
+								<Skeleton className="h-[18px] w-2/5 rounded-[10px] max-[641px]:hidden" />
+							</div>
+							<Skeleton className="h-[18px] w-[34px] rounded-[10px]" />
 						</div>
-						<div className="grid grid-cols-3 gap-1.5">
+						<div className="grid grid-cols-3 gap-1.5 pb-[18px]">
 							{TRIMS.map((t) => (
-								<Skeleton key={t} className="h-2 rounded-[10px]" />
+								<Skeleton key={t} className="h-[7px] rounded-[10px]" />
 							))}
 						</div>
 					</div>
@@ -288,7 +292,7 @@ export default function Home() {
 
 	return (
 		<>
-			<main className="mx-auto flex w-full max-w-[1120px] flex-col gap-7 px-6 pt-10 pb-24 max-[641px]:gap-[18px] max-[641px]:px-4 max-[641px]:pt-5 max-[641px]:pb-18">
+			<main className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pt-6 pb-12 max-[641px]:gap-3.5 max-[641px]:px-4 max-[641px]:pt-4 max-[641px]:pb-14">
 				{loading ? (
 					<HomeSkeleton />
 				) : error ? (
@@ -306,50 +310,49 @@ export default function Home() {
 					</div>
 				) : (
 					<>
-						<section className={summaryGrid}>
-							<div className={heroClass}>
-								<div className="relative size-[132px] shrink-0 max-[641px]:size-[88px]">
-									<svg viewBox="0 0 132 132" role="img" aria-label={`${overall.pct} %`} className="size-full">
-										<circle cx="66" cy="66" r="56" fill="none" strokeWidth="12" className="stroke-muted" />
-										<circle
-											cx="66"
-											cy="66"
-											r="56"
-											fill="none"
-											strokeWidth="12"
-											strokeLinecap={overall.pct > 0 ? 'round' : 'butt'}
-											strokeDasharray={`${(RING * overall.pct) / 100} ${RING}`}
-											transform="rotate(-90 66 66)"
-											className="stroke-primary transition-[stroke-dasharray] duration-400 motion-reduce:transition-none"
-										/>
-									</svg>
-									<span
-										aria-hidden="true"
-										className="absolute inset-0 flex items-center justify-center font-heading text-[32px] font-bold tracking-[-0.03em] whitespace-nowrap max-[641px]:text-[22px]"
-									>
-										{overall.pct}%
+						<section className={heroClass}>
+							<div className="relative size-[88px] shrink-0 max-[641px]:size-[68px]">
+								<svg viewBox="0 0 88 88" role="img" aria-label={`${overall.pct} %`} className="size-full">
+									<circle cx="44" cy="44" r="37" fill="none" strokeWidth="9" className="stroke-muted" />
+									<circle
+										cx="44"
+										cy="44"
+										r="37"
+										fill="none"
+										strokeWidth="9"
+										strokeLinecap={overall.pct > 0 ? 'round' : 'butt'}
+										strokeDasharray={`${(RING * overall.pct) / 100} ${RING}`}
+										transform="rotate(-90 44 44)"
+										className="stroke-primary transition-[stroke-dasharray] duration-400 motion-reduce:transition-none"
+									/>
+								</svg>
+								<span
+									aria-hidden="true"
+									className="absolute inset-0 flex items-center justify-center font-heading text-[21px] font-bold tracking-[-0.02em] whitespace-nowrap max-[641px]:text-[17px]"
+								>
+									{overall.pct}%
+								</span>
+							</div>
+							<div className="flex min-w-0 flex-[1_1_200px] flex-col gap-1.5">
+								<h1 className="font-heading text-[26px]/[30px] font-semibold tracking-[-0.02em] max-[641px]:text-[22px]/[26px]">
+									{trayecto && trayectoTitle(trayecto.name)}{' '}
+									<span className="text-muted-foreground">{trayecto?.year}</span>
+								</h1>
+								<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm/5 text-muted-foreground">
+									<span>
+										<strong className="font-mono font-semibold text-foreground">{subjects.length}</strong>{' '}
+										asignaturas
 									</span>
-								</div>
-								<div className="flex min-w-0 flex-col gap-2.5">
-									<h1 className="font-heading text-[32px]/9 font-semibold tracking-[-0.03em] max-[641px]:text-2xl/7">
-										{trayecto?.name} <span className="text-muted-foreground">{trayecto?.year}</span>
-									</h1>
-									<div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]/[22px] text-muted-foreground">
-										<span>
-											<strong className="font-mono font-semibold text-foreground">{subjects.length}</strong>{' '}
-											asignaturas
-										</span>
-										<span>
-											<strong className="font-mono font-semibold text-foreground">{allTasks.length}</strong> tareas
-										</span>
-									</div>
+									<span>
+										<strong className="font-mono font-semibold text-foreground">{allTasks.length}</strong> tareas
+									</span>
 								</div>
 							</div>
 
 							<div
 								role="group"
 								aria-label="Trimestre"
-								className="@container grid grid-cols-4 items-center gap-1 rounded-3xl border bg-card p-3 max-[641px]:rounded-[20px] max-[641px]:p-1.5"
+								className="ml-auto grid w-[min(560px,100%)] grid-cols-4 gap-1 rounded-2xl bg-muted p-1"
 							>
 								{FILTERS.map((f) => {
 									const s = stat(ofTrim(allTasks, f.value), done);
@@ -359,16 +362,16 @@ export default function Home() {
 											type="button"
 											aria-pressed={trim === f.value}
 											onClick={() => setTrim(f.value)}
-											className="flex flex-col gap-2.5 rounded-2xl border border-transparent p-4 text-left transition-colors outline-none hover:not-aria-pressed:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:bg-accent motion-reduce:transition-none @max-[460px]:gap-1.5 @max-[460px]:rounded-[14px] @max-[460px]:px-2 @max-[460px]:py-2.5"
+											className="flex flex-col gap-1.5 rounded-xl border border-transparent px-3.5 py-2.5 text-left transition-colors outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:bg-card aria-pressed:shadow-md motion-reduce:transition-none max-[641px]:p-2"
 										>
-											<span className="text-[13px]/[18px] font-medium text-muted-foreground">
-												<span className="@max-[460px]:hidden">{f.label}</span>
-												<span className="@min-[460px]:hidden">{f.short}</span>
+											<span className="text-[13px]/[18px] font-medium whitespace-nowrap text-muted-foreground">
+												<span className="max-[641px]:hidden">{f.label}</span>
+												<span className="min-[641px]:hidden">{f.short}</span>
 											</span>
-											<span className="font-heading text-[26px]/[30px] font-semibold tracking-[-0.02em] @max-[460px]:text-lg/[22px]">
+											<span className="font-mono text-lg/[22px] font-semibold">
 												{s.d}/{s.t}
 											</span>
-											<div className="h-1.5 overflow-hidden rounded-full bg-muted">
+											<div className="h-[5px] w-full overflow-hidden rounded-full bg-border">
 												<div
 													className="h-full rounded-full bg-primary transition-[width] duration-400 motion-reduce:transition-none"
 													style={{ width: `${s.pct}%` }}
@@ -381,7 +384,7 @@ export default function Home() {
 						</section>
 
 						{hiddenCount > 0 && hiddenCount < subjects.length && (
-							<div className="-mt-4 -mb-3 flex justify-end">
+							<div className="-mt-2.5 -mb-3 flex justify-end">
 								<button
 									type="button"
 									onClick={() => setDialog('subjects')}
@@ -417,8 +420,10 @@ export default function Home() {
 												'text-left transition outline-none hover:-translate-y-0.5 hover:border-primary hover:shadow-lg focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
 											)}
 										>
-											<div aria-hidden="true" className="flex items-start justify-between gap-4">
-												<h2 className="min-h-11 font-heading text-[17px]/[22px] font-semibold">{subject.name}</h2>
+											<div aria-hidden="true" className="flex items-start justify-between gap-3">
+												<h2 className="line-clamp-2 min-h-11 font-heading text-base/[22px] font-semibold max-[641px]:min-h-0">
+													{subject.name}
+												</h2>
 												<span className="shrink-0 font-mono text-sm/[22px] font-medium text-muted-foreground">
 													{s.d}/{s.t}
 												</span>
