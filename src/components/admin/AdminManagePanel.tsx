@@ -2,17 +2,17 @@ import { useState, type FormEvent } from 'react';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import {
 	Add01Icon,
-	BookOpen01Icon,
 	Cancel01Icon,
 	Delete02Icon,
-	InformationCircleIcon,
 	Loading03Icon,
 	PencilEdit01Icon,
 	Tick02Icon,
 } from '@hugeicons/core-free-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import * as data from '@/lib/data';
+import { cn } from '@/lib/utils';
 
 export interface Task {
 	id: string;
@@ -32,6 +32,14 @@ interface Props {
 }
 
 const TRIMESTRES = [1, 2, 3] as const;
+
+export const fieldClass =
+	'bg-card text-[15px] md:text-[15px] focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-accent';
+export const iconButtonClass = 'size-11 shrink-0 px-0 text-muted-foreground dark:hover:bg-muted';
+export const emptyClass =
+	'rounded-2xl border-[1.5px] border-dashed py-8 text-center text-sm text-muted-foreground';
+const smallFieldClass = cn(fieldClass, 'h-11 rounded-[10px] text-sm md:text-sm');
+const smallButtonClass = 'size-11 shrink-0 rounded-[10px] px-0 text-muted-foreground dark:hover:bg-muted';
 
 function Icon({ icon, size = 16 }: { icon: IconSvgElement; size?: number }) {
 	return <HugeiconsIcon icon={icon} size={size} strokeWidth={1.8} />;
@@ -60,7 +68,7 @@ function TrimSelect({
 			disabled={disabled}
 			onChange={(event) => onChange(Number(event.target.value))}
 			aria-label="Trimestre"
-			className="h-7 rounded-md border border-input bg-input/30 px-1.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+			className="h-11 rounded-[10px] border border-input bg-card px-1.5 text-[13px] outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-accent disabled:opacity-50"
 		>
 			<option value={1}>T1</option>
 			<option value={2}>T2</option>
@@ -94,6 +102,8 @@ function SubjectCard({
 	const [taskTrim, setTaskTrim] = useState(1);
 	const [error, setError] = useState<string | null>(null);
 	const [pending, setPending] = useState<string | null>(null);
+	const [confirming, setConfirming] = useState(false);
+	const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
 	const busy = pending !== null;
 
 	function startEdit() {
@@ -122,7 +132,7 @@ function SubjectCard({
 	}
 
 	async function handleDelete() {
-		if (!confirm(`¿Eliminar la asignatura "${subject.name}" y todas sus tareas?`)) return;
+		setConfirming(false);
 		setPending('delete');
 		setError(null);
 		try {
@@ -172,6 +182,7 @@ function SubjectCard({
 	}
 
 	async function removeTask(task: Task) {
+		setTaskToDelete(null);
 		setPending(`delete-task-${task.id}`);
 		setError(null);
 		try {
@@ -184,182 +195,140 @@ function SubjectCard({
 	}
 
 	return (
-		<li className="overflow-hidden rounded-lg border bg-card">
-			<div className="flex items-center gap-2 border-b px-3 py-2.5">
+		<li className="overflow-hidden rounded-[20px] border bg-card">
+			<div className="flex items-center gap-1 border-b py-2 pr-2 pl-[18px]">
 				{editing ? (
-					<form onSubmit={saveName} className="flex flex-1 items-center gap-2">
+					<form onSubmit={saveName} className="flex flex-1 items-center gap-1">
 						<Input
 							value={name}
 							onChange={(event) => setName(event.target.value)}
-							className="h-8"
+							aria-label="Nombre de la asignatura"
+							className={cn(fieldClass, 'h-10 flex-1')}
 							autoFocus
 						/>
-						<Button
-							size="icon-sm"
-							variant="ghost"
-							type="submit"
-							aria-label="Guardar"
-							disabled={busy}
-							className="text-muted-foreground hover:text-foreground"
-						>
-							{pending === 'rename' ? <Spinner /> : <Icon icon={Tick02Icon} />}
+						<Button variant="ghost" type="submit" aria-label="Guardar" disabled={busy} className={iconButtonClass}>
+							{pending === 'rename' ? <Spinner size={18} /> : <Icon icon={Tick02Icon} size={18} />}
 						</Button>
 						<Button
-							size="icon-sm"
 							variant="ghost"
 							type="button"
 							aria-label="Cancelar"
 							disabled={busy}
 							onClick={() => setEditing(false)}
-							className="text-muted-foreground hover:text-foreground"
+							className={iconButtonClass}
 						>
-							<Icon icon={Cancel01Icon} />
+							<Icon icon={Cancel01Icon} size={18} />
 						</Button>
 					</form>
 				) : (
 					<>
-						<span className="text-muted-foreground">
-							<Icon icon={BookOpen01Icon} size={15} />
-						</span>
-						<span className="min-w-0 flex-1 truncate text-sm font-medium">{subject.name}</span>
-						<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-							{subject.tasks.length} tareas
-						</span>
-						<Button
-							size="icon-sm"
-							variant="ghost"
-							aria-label={`Editar ${subject.name}`}
-							onClick={startEdit}
-							className="text-muted-foreground hover:text-foreground"
-						>
-							<Icon icon={PencilEdit01Icon} />
+						<h3 className="min-w-0 flex-1 font-heading text-base/[22px] font-semibold">{subject.name}</h3>
+						<Button variant="ghost" aria-label={`Editar ${subject.name}`} onClick={startEdit} className={iconButtonClass}>
+							<Icon icon={PencilEdit01Icon} size={18} />
 						</Button>
 						<Button
-							size="icon-sm"
 							variant="ghost"
 							aria-label={`Eliminar ${subject.name}`}
-							onClick={handleDelete}
+							onClick={() => setConfirming(true)}
 							disabled={busy}
-							className="text-muted-foreground hover:text-destructive"
+							className={iconButtonClass}
 						>
-							{pending === 'delete' ? <Spinner /> : <Icon icon={Delete02Icon} />}
+							{pending === 'delete' ? <Spinner size={18} /> : <Icon icon={Delete02Icon} size={18} />}
 						</Button>
 					</>
 				)}
 			</div>
 
-			<div className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+			<div className="grid grid-cols-3 divide-x max-[641px]:grid-cols-1 max-[641px]:divide-x-0 max-[641px]:divide-y">
 				{TRIMESTRES.map((trimestre) => {
 					const tasks = subject.tasks.filter((task) => task.trimestre === trimestre);
 
 					return (
-						<div key={trimestre} className="flex flex-col px-2.5 py-2">
-							<div className="mb-1 flex items-center justify-between">
-								<span className="text-xs font-medium text-muted-foreground">
-									Trimestre {trimestre}
-								</span>
-								<span className="text-xs tabular-nums text-muted-foreground">{tasks.length}</span>
-							</div>
+						<div key={trimestre} className="flex flex-col gap-2 px-4 py-3.5">
+							<span className="text-xs font-medium text-muted-foreground">Trimestre {trimestre}</span>
 
-							<ul className="flex flex-1 flex-col">
-								{tasks.map((task) => (
-									<li key={task.id}>
-										{editingTask === task.id ? (
-											<form onSubmit={saveTask} className="flex items-center gap-1 py-0.5">
-												<Input
-													value={taskText}
-													onChange={(event) => setTaskText(event.target.value)}
-													className="h-7 text-sm"
-													autoFocus
-												/>
-												<TrimSelect value={taskTrim} onChange={setTaskTrim} disabled={busy} />
-												<Button
-													size="icon-xs"
-													variant="ghost"
-													type="submit"
-													aria-label="Guardar"
-													disabled={busy}
-													className="text-muted-foreground hover:text-foreground"
-												>
-													{pending === 'edit-task' ? <Spinner size={13} /> : <Icon icon={Tick02Icon} size={13} />}
-												</Button>
-												<Button
-													size="icon-xs"
-													variant="ghost"
-													type="button"
-													aria-label="Cancelar"
-													disabled={busy}
-													onClick={() => setEditingTask(null)}
-													className="text-muted-foreground hover:text-foreground"
-												>
-													<Icon icon={Cancel01Icon} size={13} />
-												</Button>
-											</form>
-										) : (
-											<div className="flex items-center gap-1 rounded-md px-1 py-0.5 transition-colors hover:bg-muted/50">
-												<span className="min-w-0 flex-1 text-sm leading-snug">{task.text}</span>
-												<span className="flex shrink-0 items-center">
-													<Button
-														size="icon-xs"
-														variant="ghost"
-														aria-label={`Editar ${task.text}`}
-														onClick={() => startEditTask(task)}
-														className="text-muted-foreground hover:text-foreground"
-													>
-														<Icon icon={PencilEdit01Icon} size={13} />
-													</Button>
-													<Button
-														size="icon-xs"
-														variant="ghost"
-														aria-label={`Eliminar ${task.text}`}
-														onClick={() => removeTask(task)}
-														disabled={busy}
-														className="text-muted-foreground hover:text-destructive"
-													>
-														{pending === `delete-task-${task.id}` ? (
-															<Spinner size={13} />
-														) : (
-															<Icon icon={Delete02Icon} size={13} />
-														)}
-													</Button>
-												</span>
-											</div>
-										)}
-									</li>
-								))}
-							</ul>
+							{tasks.map((task) =>
+								editingTask === task.id ? (
+									<form key={task.id} onSubmit={saveTask} className="flex items-center gap-1">
+										<Input
+											value={taskText}
+											onChange={(event) => setTaskText(event.target.value)}
+											aria-label="Tarea"
+											className={cn(smallFieldClass, 'flex-1')}
+											autoFocus
+										/>
+										<TrimSelect value={taskTrim} onChange={setTaskTrim} disabled={busy} />
+										<Button variant="ghost" type="submit" aria-label="Guardar" disabled={busy} className={smallButtonClass}>
+											{pending === 'edit-task' ? <Spinner size={14} /> : <Icon icon={Tick02Icon} size={14} />}
+										</Button>
+										<Button
+											variant="ghost"
+											type="button"
+											aria-label="Cancelar"
+											disabled={busy}
+											onClick={() => setEditingTask(null)}
+											className={smallButtonClass}
+										>
+											<Icon icon={Cancel01Icon} size={14} />
+										</Button>
+									</form>
+								) : (
+									<div key={task.id} className="flex min-h-11 items-center gap-0.5 rounded-[10px] bg-muted pl-3 text-sm">
+										<span className="min-w-0 flex-1">{task.text}</span>
+										<Button
+											variant="ghost"
+											aria-label={`Editar ${task.text}`}
+											onClick={() => startEditTask(task)}
+											className={cn(smallButtonClass, 'hover:bg-background dark:hover:bg-background')}
+										>
+											<Icon icon={PencilEdit01Icon} size={14} />
+										</Button>
+										<Button
+											variant="ghost"
+											aria-label={`Eliminar ${task.text}`}
+											onClick={() => setTaskToDelete(task)}
+											disabled={busy}
+											className={cn(smallButtonClass, 'hover:bg-background dark:hover:bg-background')}
+										>
+											{pending === `delete-task-${task.id}` ? (
+												<Spinner size={14} />
+											) : (
+												<Icon icon={Cancel01Icon} size={14} />
+											)}
+										</Button>
+									</div>
+								),
+							)}
 
-							<form
-								onSubmit={(event) => submitTask(event, trimestre)}
-								className="mt-1 flex items-center gap-1"
-							>
+							<form onSubmit={(event) => submitTask(event, trimestre)}>
 								<Input
 									value={drafts[trimestre] ?? ''}
 									onChange={(event) => setDraft(trimestre, event.target.value)}
 									placeholder="Agregar tarea"
-									className="h-7 text-sm"
-								/>
-								<Button
-									size="icon-xs"
-									variant="ghost"
-									type="submit"
 									aria-label={`Agregar tarea al trimestre ${trimestre}`}
-									disabled={busy}
-									className="text-muted-foreground hover:text-foreground"
-								>
-									{pending === `add-${trimestre}` ? (
-										<Spinner size={14} />
-									) : (
-										<Icon icon={Add01Icon} size={14} />
-									)}
-								</Button>
+									readOnly={pending === `add-${trimestre}`}
+									className={cn(smallFieldClass, 'border-dashed')}
+								/>
 							</form>
 						</div>
 					);
 				})}
 			</div>
 
-			{error && <p className="border-t px-3 py-1.5 text-xs text-destructive">{error}</p>}
+			{error && <p className="border-t px-[18px] py-2 text-xs text-destructive">{error}</p>}
+
+			<ConfirmDialog
+				open={confirming}
+				message={`¿Eliminar la asignatura "${subject.name}" y todas sus tareas?`}
+				onCancel={() => setConfirming(false)}
+				onConfirm={handleDelete}
+			/>
+			<ConfirmDialog
+				open={taskToDelete !== null}
+				message={`¿Eliminar la tarea "${taskToDelete?.text}"?`}
+				onCancel={() => setTaskToDelete(null)}
+				onConfirm={() => taskToDelete && removeTask(taskToDelete)}
+			/>
 		</li>
 	);
 }
@@ -429,20 +398,18 @@ export default function AdminManagePanel({ trayectoId, subjects: initial }: Prop
 
 	return (
 		<div className="flex flex-col gap-4">
-			<p className="flex items-center gap-2 text-sm text-muted-foreground">
-				<Icon icon={InformationCircleIcon} size={14} />
-				Los cambios en asignaturas y tareas afectan a todos los usuarios.
-			</p>
+			<p className="text-sm text-muted-foreground">Los cambios en asignaturas y tareas afectan a todos los usuarios.</p>
 
-			<form onSubmit={addSubject} className="flex items-center gap-2">
+			<form onSubmit={addSubject} className="flex flex-wrap gap-2">
 				<Input
 					value={newName}
 					onChange={(event) => setNewName(event.target.value)}
 					placeholder="Nombre de la nueva asignatura"
-					className="h-9"
+					aria-label="Nombre de la nueva asignatura"
+					className={cn(fieldClass, 'min-w-[220px] flex-1 basis-[220px]')}
 				/>
-				<Button type="submit" disabled={busy}>
-					{busy ? <Spinner /> : <Icon icon={Add01Icon} />}
+				<Button type="submit" disabled={busy} className="h-11 gap-2 px-4 text-[15px] font-semibold">
+					{busy ? <Spinner size={18} /> : <Icon icon={Add01Icon} size={18} />}
 					Agregar
 				</Button>
 			</form>
@@ -450,11 +417,9 @@ export default function AdminManagePanel({ trayectoId, subjects: initial }: Prop
 			{error && <p className="text-sm text-destructive">{error}</p>}
 
 			{subjects.length === 0 ? (
-				<p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
-					No hay asignaturas en este trayecto.
-				</p>
+				<p className={emptyClass}>No hay asignaturas en este trayecto.</p>
 			) : (
-				<ul className="flex flex-col gap-3">
+				<ul className="flex flex-col gap-4">
 					{subjects.map((subject) => (
 						<SubjectCard
 							key={subject.id}

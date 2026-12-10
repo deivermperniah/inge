@@ -6,18 +6,20 @@ interface Props {
 	open: boolean;
 	onClose: () => void;
 	title?: string;
-	size?: 'md' | 'lg' | 'xl';
+	size?: 'md' | 'lg' | 'xl' | 'wide';
+	headerStart?: ReactNode;
 	headerExtra?: ReactNode;
 	children: ReactNode;
 }
 
 const sizeClass = {
-	md: 'max-w-lg',
-	lg: 'max-w-3xl',
-	xl: 'max-w-4xl',
+	md: 'max-w-[640px]',
+	lg: 'max-w-[760px]',
+	xl: 'max-w-[860px]',
+	wide: 'max-w-[920px]',
 };
 
-export default function Modal({ open, onClose, title, size = 'md', headerExtra, children }: Props) {
+export default function Modal({ open, onClose, title, size = 'md', headerStart, headerExtra, children }: Props) {
 	const ref = useRef<HTMLDialogElement>(null);
 
 	useEffect(() => {
@@ -28,25 +30,26 @@ export default function Modal({ open, onClose, title, size = 'md', headerExtra, 
 	}, [open]);
 
 	return (
-		<dialog ref={ref} className={sizeClass[size]} onClose={onClose}>
-			<div className="flex items-center justify-between gap-4 border-b px-5 py-3.5">
-				<div className="min-w-0">
-					{title && <h2 className="truncate text-base font-semibold tracking-tight">{title}</h2>}
-				</div>
-				<div className="flex shrink-0 items-center gap-2">
-					{headerExtra}
-					<form method="dialog">
-						<button
-							className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-							aria-label="Cerrar"
-						>
-							<HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.8} />
-						</button>
-					</form>
-				</div>
+		<dialog ref={ref} className={`${sizeClass[size]} open:flex open:flex-col`} onClose={(e) => e.target === e.currentTarget && onClose()}>
+			<div className={`flex shrink-0 items-center pt-5 pr-4 pb-1 ${headerStart ? 'gap-2 pl-5' : 'gap-3 pl-7'}`}>
+				{headerStart}
+				<h2
+					className={`min-w-0 flex-1 font-heading text-2xl/[30px] font-semibold tracking-[-0.02em] ${headerStart ? 'ml-2' : ''}`}
+				>
+					{title}
+				</h2>
+				{headerExtra}
+				<form method="dialog">
+					<button
+						className="flex size-11 items-center justify-center rounded-xl text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+						aria-label="Cerrar"
+					>
+						<HugeiconsIcon icon={Cancel01Icon} size={20} strokeWidth={2} />
+					</button>
+				</form>
 			</div>
 
-			<div className="max-h-[70vh] overflow-y-auto px-5 py-4">{children}</div>
+			<div className="min-h-0 flex-1 overflow-y-auto px-7 pt-2 pb-7 max-[641px]:px-[18px]">{children}</div>
 		</dialog>
 	);
 }
