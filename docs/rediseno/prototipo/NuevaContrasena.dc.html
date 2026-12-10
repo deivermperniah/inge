@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>inge · Nueva contraseña</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2E46F0}a:hover{color:#1F33C4}
+.th-light{--bg:#F5F6F2;--surface:#FFFFFF;--ink:#14161C;--muted:#5A6070;--border:#E1E4DC;--p:#2E46F0;--p-hover:#1F33C4;--p-ink:#FFFFFF;--p-soft:#E6E9FE;--err:#B91C1C;--err-bg:rgba(220,38,38,.08);--ok-bg:#E3F2D6;--ok:#2F6B14}
+.th-dark{--bg:#0C0E13;--surface:#141720;--ink:#ECEEF3;--muted:#9BA2B4;--border:#262B38;--p:#7387FF;--p-hover:#A9B6FF;--p-ink:#0C0E13;--p-soft:#1D2340;--err:#F87171;--err-bg:rgba(248,113,113,.1);--ok-bg:#263111;--ok:#C6F03C}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font:500 14px/20px Inter,system-ui,sans-serif;color:var(--ink)}
+.field input{height:48px;width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:0 14px;font:400 15px/20px Inter,system-ui,sans-serif;box-sizing:border-box}
+.field input.err{border-color:#C2410C}
+.field input:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
+.cta{height:48px;border-radius:12px;background:var(--p);color:var(--p-ink);font:600 15px/20px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:filter .15s}
+.cta:hover{filter:brightness(1.08);color:var(--p-ink)}
+.cta:focus-visible,.peek:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.peek{all:unset;cursor:pointer;position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-content:center;color:var(--muted);border-radius:10px}
+.peek:hover{color:var(--ink)}
+@keyframes inge-spin{to{transform:rotate(360deg)}}
+@keyframes inge-draw{0%{stroke-dasharray:0 753.98}22%{stroke-dasharray:214 753.98}80%{stroke-dasharray:214 753.98;opacity:1}100%{stroke-dasharray:214 753.98;opacity:0}}
+@keyframes inge-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes inge-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ring-spin{transform-box:view-box;transform-origin:160px 160px;animation:inge-spin 30s linear infinite}
+.arc{animation:inge-draw 7.5s cubic-bezier(.6,.05,.3,1) infinite}
+.arc2{animation-delay:.9s}.arc3{animation-delay:1.8s}
+.core{transform-box:fill-box;transform-origin:center;animation:inge-pulse 2.5s ease-in-out infinite}
+.float{animation:inge-float 6s ease-in-out infinite}
+.tip{position:absolute;inset:0;margin:0;transition:opacity .5s ease,transform .5s ease}
+.tdot{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;border-radius:12px}
+.tdot span{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+.tdot[aria-pressed="true"] span{width:28px;background:#C6F03C}
+.tdot:focus-visible{outline:2px solid #C6F03C;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ring-spin,.arc,.core,.float{animation:none!important}.arc{stroke-dasharray:214 753.98}.tip{transition:none}}
+.brand-mob{display:none}
+.spin{animation:inge-spin .8s linear infinite}
+.cta[disabled]{opacity:.7;cursor:progress}
+.alert{margin:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(220,38,38,.3);background:var(--err-bg);color:var(--err);font-size:14px;line-height:20px;display:flex;gap:10px;align-items:flex-start}
+@media (max-width: 760px){aside.brand{display:none!important}.brand-mob{display:flex}}
+</style>
+</helmet>
+<div class="{{themeCls}}" style="min-height: 100vh; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); background: var(--bg); font-family: Inter, system-ui, sans-serif; color: var(--ink)">
+
+  <aside class="brand" style="background: #14161C; color: #ECEEF3; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1F2330"></rect><g transform="rotate(-90 32 32)" fill="none" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03"></circle><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03" stroke-dashoffset="-33.51"></circle><circle cx="32" cy="32" r="16" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="26.5 74.03" stroke-dashoffset="-67.02"></circle></g><circle cx="32" cy="32" r="3.5" fill="#FFFFFF"></circle></svg>
+      <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.04em">inge</span>
+    </div>
+    <div class="float" style="align-self: center; width: 100%; max-width: 340px">
+      <svg viewBox="0 0 320 320" aria-hidden="true" style="display: block; width: 100%; height: auto">
+        <circle cx="160" cy="160" r="120" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="26"></circle>
+        <circle cx="160" cy="160" r="152" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="2 10"></circle>
+        <g class="ring-spin">
+          <g transform="rotate(-90 160 160)" fill="none" stroke-width="26" stroke-linecap="round">
+            <circle class="arc" cx="160" cy="160" r="120" stroke="#C6F03C" stroke-dasharray="214 753.98" stroke-dashoffset="0"></circle>
+            <circle class="arc arc2" cx="160" cy="160" r="120" stroke="#C6F03C" stroke-dasharray="214 753.98" stroke-dashoffset="-251.33"></circle>
+            <circle class="arc arc3" cx="160" cy="160" r="120" stroke="#7387FF" stroke-dasharray="214 753.98" stroke-dashoffset="-502.65"></circle>
+          </g>
+          <circle cx="160" cy="8" r="5" fill="#C6F03C"></circle>
+        </g>
+        <circle class="core" cx="160" cy="160" r="22" fill="#FFFFFF"></circle>
+      </svg>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 48px; line-height: 52px; letter-spacing: -0.03em">Bienvenido</h2>
+      <div style="position: relative; height: 56px; max-width: 520px" aria-live="polite" onMouseEnter="{{pauseTips}}" onMouseLeave="{{resumeTips}}" onFocus="{{pauseTips}}" onBlur="{{resumeTips}}">
+        <sc-for list="{{tips}}" as="t" hint-placeholder-count="1">
+          <p class="tip" style="{{t.style}}" aria-hidden="{{t.hidden}}">{{t.text}}</p>
+        </sc-for>
+      </div>
+      <div style="display: flex; margin-left: -18px" role="group" aria-label="Sugerencias" onMouseEnter="{{pauseTips}}" onMouseLeave="{{resumeTips}}" onFocus="{{pauseTips}}" onBlur="{{resumeTips}}">
+        <sc-for list="{{tips}}" as="t" hint-placeholder-count="5">
+          <button class="tdot" type="button" aria-label="{{t.label}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}"><span></span></button>
+        </sc-for>
+      </div>
+    </div>
+  </aside>
+
+  <main style="display: grid; place-items: center; padding: 48px 24px">
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+    <form style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 18px" onSubmit="{{submit}}">
+      <div class="brand-mob" style="align-items: center; gap: 10px">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#14161C"></rect><g transform="rotate(-90 32 32)" fill="none" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03"></circle><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03" stroke-dashoffset="-33.51"></circle><circle cx="32" cy="32" r="16" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="26.5 74.03" stroke-dashoffset="-67.02"></circle></g><circle cx="32" cy="32" r="3.5" fill="#FFFFFF"></circle></svg>
+        <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.04em">inge</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 36px; line-height: 40px; letter-spacing: -0.03em">Nueva contraseña</h1>
+      </div>
+      <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+        <p class="alert" role="alert"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.5"></path></svg>No se pudo actualizar la contraseña.</p>
+      </sc-if>
+      <div class="field">
+        <label for="pass">Nueva contraseña <span style="color: var(--err)" aria-hidden="true">*</span></label>
+        <div style="position: relative">
+          <input id="pass" name="pass" class="{{lenCls}}" type="{{passType}}" autocomplete="new-password" minlength="6" required aria-invalid="{{lenInvalid}}" aria-describedby="pass-help" style="padding-right: 52px">
+          <button class="peek" type="button" aria-controls="pass" aria-label="{{peekLabel}}" aria-pressed="{{peekPressed}}" onClick="{{togglePeek}}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+        <sc-if value="{{lenErr}}" hint-placeholder-val="{{ false }}">
+          <span id="pass-help" style="font-size: 13px; line-height: 18px; color: var(--err)">Mínimo 6 caracteres.</span>
+        </sc-if>
+        <sc-if value="{{lenOk}}" hint-placeholder-val="{{ true }}">
+          <span id="pass-help" style="font-size: 13px; line-height: 18px; color: var(--muted)">Mínimo 6 caracteres.</span>
+        </sc-if>
+      </div>
+      <div class="field">
+        <label for="pass2">Confirmar contraseña <span style="color: var(--err)" aria-hidden="true">*</span></label>
+        <div style="position: relative">
+          <input id="pass2" name="pass2" class="{{passCls}}" type="{{passType2}}" autocomplete="new-password" placeholder="Repite tu contraseña" required aria-invalid="{{passInvalid}}" aria-describedby="pass2-err" style="padding-right: 52px">
+          <button class="peek" type="button" aria-controls="pass2" aria-label="{{peekLabel2}}" aria-pressed="{{peekPressed2}}" onClick="{{togglePeek2}}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+        <sc-if value="{{passErr}}" hint-placeholder-val="{{ false }}">
+          <span id="pass2-err" style="font-size: 13px; line-height: 18px; color: var(--err)">Las contraseñas no coinciden.</span>
+        </sc-if>
+      </div>
+      <sc-if value="{{notLoading}}" hint-placeholder-val="{{ true }}">
+        <button class="cta" type="submit" style="border: 0; cursor: pointer; width: 100%">Guardar contraseña</button>
+      </sc-if>
+      <sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+        <button class="cta" type="button" disabled aria-busy="true" style="border: 0; width: 100%"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" class="spin"><path d="M12 3a9 9 0 1 1-9 9"></path></svg>Guardando…</button>
+      </sc-if>
+    </form>
+    </sc-if>
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="width: 100%; max-width: 400px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+        <div class="brand-mob" style="align-items: center; gap: 10px">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#14161C"></rect><g transform="rotate(-90 32 32)" fill="none" stroke-width="6" stroke-linecap="round"><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03"></circle><circle cx="32" cy="32" r="16" stroke="#C6F03C" stroke-dasharray="26.5 74.03" stroke-dashoffset="-33.51"></circle><circle cx="32" cy="32" r="16" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="26.5 74.03" stroke-dashoffset="-67.02"></circle></g><circle cx="32" cy="32" r="3.5" fill="#FFFFFF"></circle></svg>
+        <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.04em">inge</span>
+      </div>
+        <span style="width: 56px; height: 56px; border-radius: 18px; background: var(--ok-bg); color: var(--ok); display: grid; place-content: center">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path><path d="m9.5 15.5 2 2 3.5-3.5"></path></svg>
+        </span>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 32px; line-height: 36px; letter-spacing: -0.03em">Tu contraseña se actualizó.</h1>
+        <a class="cta" href="Login.dc.html" style="width: 100%">Iniciar sesión</a>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["system","light","dark"],"default":"light"},"estado":{"editor":"enum","options":["listo","cargando","error"],"default":"listo"},"$preview":{"width":1440,"height":900}}'>
+const TIPS = [
+  'Marca cada tarea como hecha y mira cómo avanza tu trimestre.',
+  'Toca una asignatura para ver sus tareas por trimestre.',
+  'Consulta el horario del Trayecto III 2026 desde el ícono de calendario.',
+  'Oculta las asignaturas que no quieras ver desde Asignaturas.',
+  'Elige el tema claro, oscuro o el de tu sistema.'
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { peek: false, peek2: false, sent: false, tip: 0, passErr: false, lenErr: false };
+  }
+  componentDidMount() {
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (!reduce) this.iv = setInterval(() => { if (!this.paused) this.setState({ tip: (this.state.tip + 1) % TIPS.length }); }, 4500);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const peek = this.state.peek;
+    return {
+      tips: TIPS.map((text, i) => ({
+        text,
+        label: 'Sugerencia ' + (i + 1),
+        pressed: i === this.state.tip ? 'true' : 'false',
+        hidden: i === this.state.tip ? 'false' : 'true',
+        style: 'font-size: 18px; line-height: 26px; color: #9BA2B4; ' + (i === this.state.tip ? 'opacity: 1; transform: none' : 'opacity: 0; transform: translateY(8px); pointer-events: none'),
+        pick: () => this.setState({ tip: i })
+      })),
+      pauseTips: () => { this.paused = true; },
+      resumeTips: () => { this.paused = false; },
+      isLoading: (this.props.estado ?? 'listo') === 'cargando',
+      notLoading: (this.props.estado ?? 'listo') !== 'cargando',
+      hasError: (this.props.estado ?? 'listo') === 'error',
+      themeCls: (() => { const t = this.props.tema ?? 'system'; let d = false; try { d = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {} return (t === 'dark' || (t === 'system' && d)) ? 'th-dark' : 'th-light'; })(),
+      passType: peek ? 'text' : 'password',
+      peekLabel: peek ? 'Ocultar contraseña' : 'Mostrar contraseña',
+      peekPressed: peek ? 'true' : 'false',
+      togglePeek: () => this.setState({ peek: !peek }),
+      passType2: this.state.peek2 ? 'text' : 'password',
+      peekLabel2: this.state.peek2 ? 'Ocultar contraseña' : 'Mostrar contraseña',
+      peekPressed2: this.state.peek2 ? 'true' : 'false',
+      togglePeek2: () => this.setState({ peek2: !this.state.peek2 }),
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      lenOk: !this.state.lenErr,
+      passErr: this.state.passErr,
+      lenErr: this.state.lenErr,
+      passCls: this.state.passErr ? 'err' : '',
+      lenCls: this.state.lenErr ? 'err' : '',
+      passInvalid: this.state.passErr ? 'true' : 'false',
+      lenInvalid: this.state.lenErr ? 'true' : 'false',
+      submit: (e) => {
+        e.preventDefault();
+        const f = e.currentTarget.elements;
+        const lenErr = f.pass.value.length < 6;
+        const passErr = f.pass.value !== f.pass2.value;
+        this.setState({ lenErr, passErr, sent: !lenErr && !passErr });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
