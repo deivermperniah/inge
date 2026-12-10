@@ -30,7 +30,7 @@ export default function Modal({ open, onClose, title, size = 'md', headerStart, 
 	}, [open]);
 
 	return (
-		<dialog ref={ref} className={`${sizeClass[size]} open:flex open:flex-col`} onClose={(e) => e.target === e.currentTarget && onClose()}>
+		<dialog ref={ref} className={`${sizeClass[size]} flex-col open:flex`} onClose={(e) => e.target === e.currentTarget && onClose()}>
 			<div className={`flex shrink-0 items-center pt-5 pr-4 pb-1 ${headerStart ? 'gap-2 pl-5' : 'gap-3 pl-7'}`}>
 				{headerStart}
 				<h2
