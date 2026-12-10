@@ -1,0 +1,155 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import Logo from '../Logo.astro';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+
+const TIPS = [
+	'Marca cada tarea como hecha y mira cómo avanza tu trimestre.',
+	'Toca una asignatura para ver sus tareas por trimestre.',
+	'Consulta el horario de tu trayecto desde Horario.',
+	'Oculta las asignaturas que no quieras ver desde Asignaturas.',
+	'Elige el tema claro, oscuro o el de tu sistema.',
+];
+---
+
+<AppLayout title={title}>
+	<div class="grid min-h-screen grid-cols-2 max-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] max-[761px]:grid-cols-1">
+		<aside
+			class="dark flex flex-col justify-between gap-10 overflow-hidden bg-card p-14 text-foreground max-[960px]:p-10 max-[761px]:hidden"
+		>
+			<div class="flex items-center gap-2.5">
+				<Logo class="size-9" />
+				<span class="font-heading text-2xl font-bold tracking-[-0.04em]">inge</span>
+			</div>
+
+			<div class="w-full max-w-[340px] animate-float max-[960px]:max-w-[240px] self-center motion-reduce:animate-none">
+				<svg viewBox="0 0 320 320" aria-hidden="true" class="block h-auto w-full">
+					<circle cx="160" cy="160" r="120" fill="none" class="stroke-foreground" stroke-opacity="0.08" stroke-width="26"
+					></circle>
+					<circle
+						cx="160"
+						cy="160"
+						r="152"
+						fill="none"
+						class="stroke-foreground"
+						stroke-opacity="0.06"
+						stroke-width="1"
+						stroke-dasharray="2 10"></circle>
+					<g class="origin-[160px_160px] animate-ring-spin [transform-box:view-box] motion-reduce:animate-none">
+						<g transform="rotate(-90 160 160)" fill="none" stroke-width="26" stroke-linecap="round">
+							<circle
+								cx="160"
+								cy="160"
+								r="120"
+								class="animate-ring-draw stroke-success motion-reduce:animate-none"
+								stroke-dasharray="214 753.98"></circle>
+							<circle
+								cx="160"
+								cy="160"
+								r="120"
+								class="animate-ring-draw stroke-success [animation-delay:0.9s] motion-reduce:animate-none"
+								stroke-dasharray="214 753.98"
+								stroke-dashoffset="-251.33"></circle>
+							<circle
+								cx="160"
+								cy="160"
+								r="120"
+								class="animate-ring-draw stroke-primary [animation-delay:1.8s] motion-reduce:animate-none"
+								stroke-dasharray="214 753.98"
+								stroke-dashoffset="-502.65"></circle>
+						</g>
+						<circle cx="160" cy="8" r="5" class="fill-success"></circle>
+					</g>
+					<circle
+						cx="160"
+						cy="160"
+						r="22"
+						class="origin-center animate-ring-pulse fill-foreground [transform-box:fill-box] motion-reduce:animate-none"
+					></circle>
+				</svg>
+			</div>
+
+			<div class="flex flex-col gap-4">
+				<h2 class="font-heading text-5xl/[52px] font-semibold tracking-[-0.03em] max-[960px]:text-4xl/10">Bienvenido</h2>
+				<div class="relative h-14 max-w-[520px] max-[960px]:h-[72px]" data-tips-pause>
+					{
+						TIPS.map((tip, index) => (
+							<p
+								data-tip
+								data-active={String(index === 0)}
+								aria-hidden={String(index !== 0)}
+								class="absolute inset-0 text-lg/[26px] text-muted-foreground max-[960px]:text-base/6 transition-[opacity,translate] duration-500 data-[active=false]:pointer-events-none data-[active=false]:translate-y-2 data-[active=false]:opacity-0 motion-reduce:transition-none"
+							>
+								{tip}
+							</p>
+						))
+					}
+				</div>
+				<div class="-ml-[18px] flex" role="group" aria-label="Sugerencias" data-tips-pause>
+					{
+						TIPS.map((_, index) => (
+							<button
+								type="button"
+								data-tip-dot
+								aria-label={`Sugerencia ${index + 1} de ${TIPS.length}`}
+								aria-current={index === 0 ? 'true' : undefined}
+								class="group grid size-11 place-content-center rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-success"
+							>
+								<span class="h-2 w-2 rounded-full bg-foreground/25 transition-[width,background-color] duration-300 group-aria-[current=true]:w-7 group-aria-[current=true]:bg-success motion-reduce:transition-none" />
+							</button>
+						))
+					}
+				</div>
+			</div>
+		</aside>
+
+		<main class="grid place-items-center px-6 py-12 min-[761px]:max-[960px]:px-8">
+			<div class="w-full max-w-[400px]">
+				<div class="mb-[22px] hidden items-center gap-2.5 max-[761px]:flex">
+					<Logo class="size-9" />
+					<span class="font-heading text-2xl font-bold tracking-[-0.04em]">inge</span>
+				</div>
+				<slot />
+			</div>
+		</main>
+	</div>
+</AppLayout>
+
+<script>
+	const tips = [...document.querySelectorAll<HTMLElement>('[data-tip]')];
+	const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-tip-dot]')];
+	let current = 0;
+	let paused = false;
+
+	function show(index: number) {
+		current = index;
+		tips.forEach((tip, i) => {
+			tip.dataset.active = String(i === index);
+			tip.setAttribute('aria-hidden', String(i !== index));
+		});
+		dots.forEach((dot, i) => {
+			if (i === index) dot.setAttribute('aria-current', 'true');
+			else dot.removeAttribute('aria-current');
+		});
+	}
+
+	dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+
+	document.querySelectorAll('[data-tips-pause]').forEach((element) => {
+		element.addEventListener('mouseenter', () => (paused = true));
+		element.addEventListener('mouseleave', () => (paused = false));
+		element.addEventListener('focusin', () => (paused = true));
+		element.addEventListener('focusout', () => (paused = false));
+	});
+
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		setInterval(() => {
+			if (!paused) show((current + 1) % tips.length);
+		}, 4500);
+	}
+</script>
