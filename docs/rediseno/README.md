@@ -370,3 +370,33 @@ Ajustes del panel de marca entre 761 y 959 px:
 - Formulario: padding horizontal de 32 px, ancho máximo de 400 px.
 
 Aplica a `login.astro`, `register.astro` y `reset-password.astro`. Revisar a 761, 820 y 959 px en claro y oscuro: ni el panel ni el formulario deben cortarse ni apilarse.
+
+---
+
+## 15. Inicio compacto: término medio (sin scroll en la pantalla de escritorio)
+
+**Objetivo:** reducir el tamaño sin que se sienta apretado. Con 11 asignaturas en una pantalla de 1920 × 1080, todo cabe sin scroll. El prototipo actualizado está en `prototipo/Inicio.dc.html`. Esta sección reemplaza las medidas de 4.1 y 4.3.
+
+**Contenedor**
+- `max-w-[1200px]` en el encabezado y en `main` (antes 1120).
+- `main`: padding `24px 24px 48px`, con 16 px entre bloques. En celular: `16px 16px 56px`, con 14 px.
+
+**Resumen: una sola tarjeta en lugar de dos** (radio 22, padding `16px 16px 16px 20px`, `flex-wrap: wrap`, separación `14px 22px`, unos 120 px de alto en vez de ~190):
+- **Anillo de 88 px** (r=37, trazo 9, circunferencia `2π·37`) con el porcentaje en Space Grotesk 21 px, en una sola línea. En celular: 68 px y 17 px.
+- **Título:** h1 de 26/30 px (22/26 en celular). Va **"Trayecto {name}" + el año** en gris. Ojo: en los datos reales `trayecto.name` es "III", así que se ve "III 2026". Anteponer "Trayecto " si el nombre no empieza ya con esa palabra.
+- **Datos:** "**10** asignaturas · **26** tareas" a 14 px.
+- **Filtro a la derecha** (`margin-left: auto`, `width: min(560px, 100%)`): control segmentado con fondo `muted`, padding de 4 px y radio 16.
+  - Cada botón (padding `10px 14px`, radio 12, 6 px entre elementos) lleva la etiqueta de 13 px, el conteo en mono 18 px/600 y una barra de 5 px.
+  - Botón activo: fondo `card`, borde `primary` y sombra.
+  - En celular baja y ocupa todo el ancho, con las etiquetas "Todos, T1, T2, T3".
+
+**Tarjetas de asignatura**
+- Cuadrícula: `repeat(auto-fill, minmax(min(320px, 100%), 1fr))` con 14 px de separación. Son **3 columnas** a 1200 px, 2 en tablet y 1 en celular.
+- Tarjeta: radio 20, padding `16px 20px`, 14 px entre elementos. Unos 116 px de alto en vez de ~128.
+- Nombre en Space Grotesk 16/22, con un máximo de 2 líneas (`line-clamp: 2`) y `min-height: 44px`. El conteo va en mono 14 px.
+- Barras de tramo de 7 px y etiquetas T1, T2, T3 en mono 11 px.
+- En celular: padding `12px 14px`, 10 px entre elementos y sin `min-height` en el nombre (unos 74 px de alto).
+
+**Esqueletos de carga:** con la misma forma (anillo de 88 px y cuadrícula de 320 px).
+
+**Resultado esperado:** con 11 asignaturas a 1920 × 1080, el encabezado (68) + el resumen (~120) + 4 filas de tarjetas (~506) suman unos 780 px, menos que el alto visible del navegador. Comprobarlo también a 1366 × 768 (ahí puede haber un poco de scroll, y se acepta) y a 390 px.
