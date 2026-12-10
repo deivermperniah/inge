@@ -11,7 +11,7 @@ const { title } = Astro.props;
 const TIPS = [
 	'Marca cada tarea como hecha y mira cómo avanza tu trimestre.',
 	'Toca una asignatura para ver sus tareas por trimestre.',
-	'Consulta el horario de tu trayecto desde Horario.',
+	'Revisa el progreso de cada trimestre desde Progreso.',
 	'Oculta las asignaturas que no quieras ver desde Asignaturas.',
 	'Elige el tema claro, oscuro o el de tu sistema.',
 ];
@@ -136,6 +136,15 @@ const TIPS = [
 			if (i === index) dot.setAttribute('aria-current', 'true');
 			else dot.removeAttribute('aria-current');
 		});
+		sessionStorage.setItem('auth-tip', String(index));
+	}
+
+	const saved = Number(sessionStorage.getItem('auth-tip'));
+	if (saved > 0 && saved < tips.length) {
+		tips.forEach((tip) => (tip.style.transition = 'none'));
+		show(saved);
+		void tips[0].offsetWidth;
+		tips.forEach((tip) => tip.style.removeProperty('transition'));
 	}
 
 	dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
