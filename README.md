@@ -7,30 +7,32 @@ Seguimiento de tareas por asignatura y trimestre para el trayecto activo: cada e
 ## Qué se puede hacer
 
 - **Marcar tareas** como hechas por asignatura y trimestre.
-- **Ver el progreso** general, por materia y por trimestre.
-- **Consultar el horario** del trayecto activo.
-- **Administrar materias** y su visibilidad desde el panel de admin.
+- **Ver el progreso** general, por materia y por trimestre, y filtrar el inicio por trimestre.
+- **Ocultar asignaturas** que no cursas (solo para ti).
+- **Crear cuenta, iniciar sesión y recuperar la contraseña** por correo.
+- **Administrar trayectos, materias y tareas** y elegir el trayecto activo desde el panel de admin.
 
 ## Stack
 
 - Astro 7 con salida estática.
 - React 19 para las islas interactivas y Tailwind CSS 4 con shadcn/ui.
 - Supabase (Postgres + RLS, auth) desde el cliente con `@supabase/supabase-js`.
-- Gestor de paquetes: pnpm (Node >= 22.12).
+- Gestor de paquetes: pnpm (Node 24.x).
 
 ## Estructura
 
 ```text
 src/
-├── pages/              # Rutas: index, login, register, logout
+├── pages/              # Rutas: index, login, register, reset-password, logout, 404
 ├── layouts/            # AppLayout.astro
-├── components/         # Header, Icon, Modal, Switch, ThemeScript
+├── assets/             # logo.svg
+├── components/         # Header, Logo, Icon, Modal, ConfirmDialog, ThemeScript
 │   ├── ui/             # Componentes de shadcn
-│   ├── home/           # Isla principal: tareas, materias y horario
+│   ├── home/           # Isla principal: asignaturas, tareas y progreso
+│   ├── auth/           # Formularios de login, registro y nueva contraseña
 │   ├── admin/          # Modales de administración
 │   └── header/         # Acciones del header (isla React)
-├── lib/                # Cliente de Supabase, tema y utilidades
-├── data/               # Datos estáticos (schedule.ts)
+├── lib/                # Cliente de Supabase, sesión, datos, tema y utilidades
 └── styles/global.css   # Tokens del tema
 supabase/
 └── schema.sql          # Tablas y políticas RLS
