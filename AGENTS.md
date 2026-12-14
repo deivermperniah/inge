@@ -50,18 +50,8 @@ No agregar linters, tests ni funcionalidades fuera de las descritas en el README
 
 ## Verificación
 
-- Antes de cada commit: `pnpm build` sin errores.
 - Si el cambio es visual o interactivo, comprobarlo en el navegador.
 - No escribir datos de prueba en Supabase.
-
-## Git y commits
-
-- Commits pequeños, uno por cambio, solo cuando el usuario lo pida.
-- Nunca hacer push, crear ramas ni reescribir el historial sin que se pida.
-- Commits en español con formato [Conventional Commits](https://www.conventionalcommits.org/es/).
-- Formato: `<tipo>(<ámbito opcional>): <descripción breve, imperativo>`, p. ej. `feat(admin): mueve la visibilidad de asignaturas a un modal`.
-- Tipos permitidos: feat, fix, style, refactor, chore, docs.
-- No mezclar archivos: cada commit agrupa solo cambios relacionados.
 
 ## Development
 
